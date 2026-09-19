@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cahier des charges — Site officiel ENERCA</title>
+<style>
+  :root {
+    --blue: #0a2c52; --blue-mid: #1a4a7a; --gold: #f2a900;
+    --gray: #4a5568; --light: #f7f9fc; --border: #dde3eb;
+    --success: #27ae60; --danger: #c0392b;
+    --font: 'Segoe UI', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); color: #222; background: #fff; font-size: 15px; line-height: 1.7; }
+  .page { max-width: 960px; margin: 0 auto; padding: 40px 32px; }
+
+  /* COUVERTURE */
+  .cover { background: var(--blue); color: #fff; padding: 72px 48px; border-radius: 12px; margin-bottom: 48px; text-align: center; }
+  .cover .logo-block { font-size: 2.8rem; font-weight: 800; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; }
+  .cover h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 12px; }
+  .cover .subtitle { font-size: 1rem; color: #b9c8d8; margin-bottom: 32px; }
+  .cover .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .cover .meta-item { background: rgba(255,255,255,.08); border-radius: 8px; padding: 16px; }
+  .cover .meta-item .label { font-size: 0.75rem; color: #7fb2e8; text-transform: uppercase; letter-spacing: 1px; }
+  .cover .meta-item .value { font-size: 0.95rem; font-weight: 600; margin-top: 4px; }
+
+  /* NAVIGATION */
+  .toc { background: var(--light); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; margin-bottom: 40px; }
+  .toc h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--blue); margin-bottom: 16px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: var(--blue-mid); text-decoration: none; font-size: 0.92rem; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 56px; }
+  .section-header { border-left: 4px solid var(--gold); padding-left: 16px; margin-bottom: 24px; }
+  .section-header .num { font-size: 0.78rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+  .section-header h2 { font-size: 1.5rem; color: var(--blue); margin-top: 2px; }
+
+  h3 { font-size: 1.1rem; color: var(--blue-mid); margin: 24px 0 10px; }
+  h4 { font-size: 0.95rem; color: var(--gray); margin: 18px 0 8px; font-weight: 600; }
+  p { margin-bottom: 12px; color: #333; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+  li { margin-bottom: 5px; color: #333; }
+
+  /* TABLEAUX */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.88rem; }
+  th { background: var(--blue); color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--light); }
+
+  /* BADGES */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-done { background: #d4edda; color: #1a6b35; }
+  .badge-sprint { background: #d0e8ff; color: #0a4a8a; }
+  .badge-high { background: #ffe0e0; color: #8b0000; }
+  .badge-med  { background: #fff3cd; color: #7a5000; }
+  .badge-low  { background: #e8f5e9; color: #1b5e20; }
+
+  /* DAILY */
+  .daily-card { border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; background: var(--light); }
+  .daily-card .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .daily-card .day-num { background: var(--blue); color: #fff; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1rem; flex-shrink: 0; }
+  .daily-card .day-title { font-weight: 700; color: var(--blue); font-size: 1rem; }
+  .daily-card .day-subtitle { font-size: 0.82rem; color: var(--gray); }
+  .daily-section { margin-bottom: 10px; }
+  .daily-section strong { color: var(--blue-mid); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.8px; display: block; margin-bottom: 4px; }
+
+  /* SPRINT */
+  .sprint-block { border: 2px solid var(--blue); border-radius: 10px; overflow: hidden; margin-bottom: 28px; }
+  .sprint-header { background: var(--blue); color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .sprint-header h3 { margin: 0; font-size: 1rem; color: #fff; }
+  .sprint-body { padding: 4px 0; }
+
+  /* DÉPLOIEMENT */
+  .step-block { display: flex; gap: 16px; margin-bottom: 20px; }
+  .step-num { background: var(--gold); color: var(--blue); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content h4 { margin: 0 0 6px; color: var(--blue); }
+
+  code { background: #edf2f7; padding: 2px 7px; border-radius: 4px; font-size: 0.85rem; font-family: 'Courier New', monospace; color: #c0392b; }
+  .code-block { background: #1e2a3a; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.83rem; line-height: 1.6; margin: 12px 0 18px; overflow-x: auto; }
+  .code-block .c { color: #68d391; }
+
+  .alert-box { border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 0.9rem; }
+  .alert-info  { background: #ebf4ff; border-left: 4px solid #3182ce; color: #1a365d; }
+  .alert-warn  { background: #fffbeb; border-left: 4px solid var(--gold); color: #744210; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card-sm { background: var(--light); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+  .card-sm h4 { margin: 0 0 8px; color: var(--blue); font-size: 0.9rem; }
+  .card-sm p { margin: 0; font-size: 0.85rem; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  @media print {
+    .page { padding: 20px; }
+    .cover { border-radius: 0; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ====== COUVERTURE ====== -->
+<div class="cover">
+  <div class="logo-block">⚡ ENERCA</div>
+  <h1>Cahier des Charges — Site Web Officiel</h1>
+  <p class="subtitle">Énergie Centrafricaine · République Centrafricaine</p>
+  <p style="color:#8ab4d4;font-size:0.9rem;">Méthodologie Scrum · Développement · Déploiement · Documentation fonctionnelle</p>
+  <div class="meta-grid">
+    <div class="meta-item">
+      <div class="label">Projet</div>
+      <div class="value">Site officiel ENERCA</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Domaine</div>
+      <div class="value">enerca.freehosting.dev</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Version</div>
+      <div class="value">1.0 — Août 2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Stack technique</div>
+      <div class="value">PHP 8 · MySQL · HTML/CSS/JS</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Hébergement</div>
+      <div class="value">InfinityFree (mutualisé)</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">Méthodologie</div>
+      <div class="value">Scrum (4 Sprints)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TABLE DES MATIÈRES ====== -->
+<div class="toc">
+  <h2>Table des matières</h2>
+  <ol>
+    <li><a href="#s1">Présentation du projet</a></li>
+    <li><a href="#s2">Objectifs et périmètre</a></li>
+    <li><a href="#s3">Architecture technique</a></li>
+    <li><a href="#s4">Fonctionnalités détaillées</a></li>
+    <li><a href="#s5">Base de données</a></li>
+    <li><a href="#s6">Sécurité</a></li>
+    <li><a href="#s7">Méthodologie Scrum — Organisation</a></li>
+    <li><a href="#s8">Sprints et backlog produit</a></li>
+    <li><a href="#s9">Daily Standup — Journal de bord</a></li>
+    <li><a href="#s10">Déploiement sur InfinityFree</a></li>
+    <li><a href="#s11">Recette et tests</a></li>
+    <li><a href="#s12">Glossaire</a></li>
+  </ol>
+</div>
+
+<!-- ====== SECTION 1 ====== -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="num">Section 01</div>
+    <h2>Présentation du projet</h2>
+  </div>
+
+  <h3>1.1 Contexte</h3>
+  <p>L'ENERCA (Énergie Centrafricaine) est l'entreprise nationale chargée de la production, du transport, de la distribution et de la commercialisation de l'électricité en République centrafricaine depuis sa création le <strong>25 octobre 1967</strong>. Elle exploite les complexes hydroélectriques de Boali (I, II, II Bis), les centrales solaires de Sakaï 1 et Danzi, ainsi que la centrale thermique de Bangui.</p>
+  <p>Dans le cadre de sa modernisation, l'ENERCA a commandé la réalisation d'un site web officiel bilingue permettant d'informer le grand public, de gérer la relation client en ligne et d'administrer l'ensemble du contenu de façon autonome.</p>
+
+  <h3>1.2 Acteurs du projet</h3>
+  <table>
+    <thead><tr><th>Rôle Scrum</th><th>Personne</th><th>Responsabilités</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Product Owner</strong></td><td>Direction ENERCA</td><td>Priorisation du backlog, validation des livrables, vision produit</td></tr>
+      <tr><td><strong>Scrum Master</strong></td><td>Chef de projet technique</td><td>Animation des cérémonies Scrum, levée des obstacles, suivi vélocité</td></tr>
+      <tr><td><strong>Développeur</strong></td><td>Développeur junior</td><td>Développement front-end, back-end, base de données, déploiement</td></tr>
+      <tr><td><strong>Parties prenantes</strong></td><td>Service communication ENERCA</td><td>Validation contenu, fourniture des données officielles</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Contraintes identifiées</h3>
+  <ul>
+    <li>Hébergement mutualisé sans accès SSH (InfinityFree) — pas de CLI, pas de Composer</li>
+    <li>MySQL 5.7 sur le serveur de production — éviter les fonctions MySQL 8 exclusives</li>
+    <li>Aucun framework PHP (Symfony, Laravel) : développement natif pour compatibilité maximale</li>
+    <li>Les données officielles de l'ENERCA (puissances, dates, organigramme) sont partiellement à confirmer</li>
+    <li>Budget hébergement : gratuit (InfinityFree) → absence de HTTPS garanti et quota MySQL limité</li>
+  </ul>
+</div>
+
+<!-- ====== SECTION 2 ====== -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="num">Section 02</div>
+    <h2>Objectifs et périmètre</h2>
+  </div>
+
+  <h3>2.1 Objectifs principaux</h3>
+  <div class="grid-2">
+    <div class="card-sm"><h4>🌐 Vitrine institutionnelle</h4><p>Informer le grand public sur les missions, l'histoire, les infrastructures et les projets de l'ENERCA.</p></div>
+    <div class="card-sm"><h4>👤 Espace client en ligne</h4><p>Permettre aux abonnés de consulter leurs factures, leur consommation et de signaler une panne 24h/24.</p></div>
+    <div class="card-sm"><h4>🔧 Back-office d'administration</h4><p>Donner aux équipes ENERCA les outils pour gérer l'ensemble du contenu du site de façon autonome.</p></div>
+    <div class="card-sm"><h4>📊 Tableau de bord énergétique</h4><p>Afficher en temps réel ou périodiquement les données de production par filière (hydraulique, solaire, thermique).</p></div>
+  </div>
+
+  <h3>2.2 Périmètre inclus (In Scope)</h3>
+  <ul>
+    <li>Site public : 13 pages (accueil, ENERCA, histoire, activités, infrastructures, projets, partenaires, actualités, documentation, média, tableau de bord, mentions légales, confidentialité, contact)</li>
+    <li>Espace client : connexion, tableau de bord, factures, consommation, paiement, signalement de panne</li>
+    <li>Back-office : gestion clients, actualités, documents, infrastructures (galerie photos), projets, partenaires, utilisateurs admin</li>
+    <li>Base de données MySQL relationnelle (18 tables)</li>
+    <li>Déploiement sur InfinityFree avec import SQL et configuration DNS</li>
+  </ul>
+
+  <h3>2.3 Périmètre exclu (Out of Scope)</h3>
+  <ul>
+    <li>Intégration d'un vrai opérateur de paiement mobile money (prévu phase 2)</li>
+    <li>Application mobile native iOS / Android</li>
+    <li>Système de facturation automatisé (relevés de compteurs)</li>
+    <li>Version anglaise complète du contenu (structure bilingue prévue, contenu EN à rédiger)</li>
+    <li>Envoi d'e-mails transactionnels (SMTP non disponible sur InfinityFree gratuit)</li>
+  </ul>
+</div>
+
+<!-- ====== SECTION 3 ====== -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="num">Section 03</div>
+    <h2>Architecture technique</h2>
+  </div>
+
+  <h3>3.1 Stack technologique</h3>
+  <table>
+    <thead><tr><th>Couche</th><th>Technologie</th><th>Justification</th></tr></thead>
+    <tbody>
+      <tr><td>Serveur web</td><td>Apache 2 (WAMP local / InfinityFree)</td><td>Universel, compatible .htaccess, gratuit</td></tr>
+      <tr><td>Langage back-end</td><td>PHP 8.x natif (sans framework)</td><td>Compatibilité maximale hébergement mutualisé</td></tr>
+      <tr><td>Base de données</td><td>MySQL 5.7+ / InnoDB / utf8mb4</td><td>Relationnel, clés étrangères, support accents</td></tr>
+      <tr><td>Front-end</td><td>HTML5 sémantique, CSS3 custom, JS vanilla</td><td>Pas de dépendances npm, léger, rapide</td></tr>
+      <tr><td>Cartographie</td><td>Leaflet.js 1.9.4 (CDN)</td><td>Open source, carte interactive des infrastructures</td></tr>
+      <tr><td>Graphiques</td><td>Chart.js 4 (CDN)</td><td>Tableau de bord production énergétique</td></tr>
+      <tr><td>Polices</td><td>Google Fonts (Space Grotesk, Inter, JetBrains Mono)</td><td>Identité visuelle moderne</td></tr>
+      <tr><td>Upload fichiers</td><td>PHP move_uploaded_file() natif</td><td>PDF documents, images infrastructures/pannes</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Structure des fichiers</h3>
+  <div class="code-block">
+<span class="c">enerca/</span>
+├── index.php               <span class="c"># Page d'accueil</span>
+├── .htaccess               <span class="c"># Règles Apache (sécurité, réécriture)</span>
+├── config/
+│   ├── bootstrap.php       <span class="c"># Point d'entrée : session, sécurité, constantes</span>
+│   ├── database.php        <span class="c"># Connexion PDO singleton</span>
+│   └── securite.php        <span class="c"># CSRF, verrouillage, journalisation</span>
+├── includes/
+│   ├── header.php          <span class="c"># Navigation principale (réutilisable)</span>
+│   └── footer.php          <span class="c"># Pied de page (réutilisable)</span>
+├── pages/                  <span class="c"># 13 pages publiques</span>
+├── client/                 <span class="c"># Espace client (6 pages)</span>
+├── admin/                  <span class="c"># Back-office (13 fichiers)</span>
+├── assets/
+│   ├── css/                <span class="c"># style.css, responsive.css, animations.css, admin.css</span>
+│   ├── js/                 <span class="c"># main.js, map.js, timeline.js, dashboard.js, slider.js</span>
+│   ├── images/             <span class="c"># Logos SVG, favicon</span>
+│   └── uploads/            <span class="c"># documents/, infrastructures/, pannes/</span>
+└── database/
+    ├── enerca.sql              <span class="c"># Schéma complet + données de référence</span>
+    └── enerca_infinityfree.sql <span class="c"># Version allégée pour hébergement mutualisé</span>
+  </div>
+
+  <h3>3.3 Modèle de sécurité</h3>
+  <ul>
+    <li><strong>Protection CSRF</strong> : token aléatoire dans chaque formulaire POST, vérifié côté serveur</li>
+    <li><strong>Hachage des mots de passe</strong> : <code>password_hash()</code> avec <code>PASSWORD_DEFAULT</code> (bcrypt)</li>
+    <li><strong>Verrouillage de compte</strong> : après 5 tentatives échouées, compte verrouillé 15 minutes</li>
+    <li><strong>Requêtes préparées PDO</strong> : 100% des requêtes SQL utilisent des paramètres liés — injection SQL impossible</li>
+    <li><strong>Journalisation</strong> : chaque action sensible (connexion, modification client, etc.) est enregistrée</li>
+    <li><strong>En-têtes HTTP de sécurité</strong> : X-Content-Type-Options, X-Frame-Options, Referrer-Policy</li>
+    <li><strong>Validation MIME réelle</strong> : uploads vérifiés par <code>finfo</code>, pas seulement par extension</li>
+  </ul>
+</div>
+
+<!-- ====== SECTION 4 ====== -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="num">Section 04</div>
+    <h2>Fonctionnalités détaillées</h2>
+  </div>
+
+  <h3>4.1 Site public</h3>
+  <table>
+    <thead><tr><th>Page</th><th>URL</th><th>Fonctionnalités</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Accueil</strong></td><td>/index.php</td><td>Hero animé, compteurs animés (chiffres clés), sections : qui sommes-nous, infrastructures, histoire, actualités dynamiques (BDD), CTA espace client</td></tr>
+      <tr><td><strong>L'ENERCA</strong></td><td>/pages/enerca.php</td><td>Présentation institutionnelle, missions, vision, valeurs, organisation, direction, métiers, chiffres clés</td></tr>
+      <tr><td><strong>Histoire</strong></td><td>/pages/histoire.php</td><td>Timeline interactive (données BDD), filtres par période, modal détail par événement, marqueurs "à confirmer"</td></tr>
+      <tr><td><strong>Nos activités</strong></td><td>/pages/activites.php</td><td>4 onglets : production, transport, distribution, commercialisation — avec ancres</td></tr>
+      <tr><td><strong>Infrastructures</strong></td><td>/pages/infrastructures.php</td><td>Carte interactive Leaflet (marqueurs filtrables), fiches cliquables, modal détail + galerie photos, données issues de la BDD</td></tr>
+      <tr><td><strong>Projets</strong></td><td>/pages/projets.php</td><td>3 catégories : en service, en développement, futurs — données BDD avec fallback statique</td></tr>
+      <tr><td><strong>Partenaires</strong></td><td>/pages/partenaires.php</td><td>Grille des partenaires (Chine, BAD, BM, AFD, EAU, Fonds saoudien) — données BDD avec fallback</td></tr>
+      <tr><td><strong>Actualités</strong></td><td>/pages/actualites.php</td><td>Liste paginée, filtre par catégorie, recherche plein texte, vue article détail</td></tr>
+      <tr><td><strong>Documentation</strong></td><td>/pages/documentation.php</td><td>Bibliothèque de documents PDF filtrables par catégorie, téléchargement direct</td></tr>
+      <tr><td><strong>Média</strong></td><td>/pages/media.php</td><td>Galerie photos par album, section vidéos, section interviews</td></tr>
+      <tr><td><strong>Tableau de bord</strong></td><td>/pages/tableau-de-bord.php</td><td>KPI production (hydraulique, solaire, thermique), graphiques Chart.js (répartition + historique 30 jours)</td></tr>
+      <tr><td><strong>Contact</strong></td><td>/pages/contact.php</td><td>Formulaire sécurisé (CSRF), 6 catégories, enregistrement BDD</td></tr>
+      <tr><td><strong>Légal</strong></td><td>/pages/mentions-legales.php<br>/pages/confidentialite.php</td><td>Mentions légales et politique de confidentialité</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Espace client</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Fonctionnalités</th><th>Accès</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Connexion</strong></td><td>Authentification par numéro client + mot de passe, verrouillage anti-brute-force, compte démo affiché</td><td>Public</td></tr>
+      <tr><td><strong>Tableau de bord client</strong></td><td>Solde FCFA, dernière facture, dernière consommation, accès rapide aux 4 fonctions, liste des 5 derniers tickets</td><td>Connecté</td></tr>
+      <tr><td><strong>Factures</strong></td><td>Liste des factures avec statut (payée / impayée / en retard), téléchargement PDF si disponible</td><td>Connecté</td></tr>
+      <tr><td><strong>Consommation</strong></td><td>Historique mensuel de consommation (kWh), relevés précédent/actuel</td><td>Connecté</td></tr>
+      <tr><td><strong>Paiement</strong></td><td>Formulaire de paiement (4 moyens : mobile money, carte, agence, virement), enregistrement en base</td><td>Connecté</td></tr>
+      <tr><td><strong>Signaler une panne</strong></td><td>Formulaire public (sans connexion possible), upload photo, numéro de ticket généré, suivi de statut en temps réel (4 étapes)</td><td>Public + Connecté</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.3 Back-office d'administration</h3>
+  <table>
+    <thead><tr><th>Module</th><th>Fonctionnalités</th><th>Rôles autorisés</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Tableau de bord</strong></td><td>Statistiques globales (clients, tickets ouverts, messages), derniers signalements, derniers messages de contact, accès rapide</td><td>Tous</td></tr>
+      <tr><td><strong>Clients</strong></td><td>CRUD complet, recherche/pagination, numéro client auto-généré, réinitialisation mot de passe, activation/désactivation, statistiques factures</td><td>super_admin, admin</td></tr>
+      <tr><td><strong>Utilisateurs</strong></td><td>Gestion des comptes administrateurs (super_admin, admin, rédacteur)</td><td>super_admin</td></tr>
+      <tr><td><strong>Actualités</strong></td><td>Création/modification/suppression, slug auto-généré, gestion brouillon/publié, date de publication automatique</td><td>Tous</td></tr>
+      <tr><td><strong>Documents</strong></td><td>Upload PDF (15 Mo max, vérification MIME), catégorisation, suppression avec effacement fichier physique</td><td>Tous</td></tr>
+      <tr><td><strong>Infrastructures</strong></td><td>CRUD complet, upload photo principale + galerie multi-photos, légendes, géolocalisation (lat/lng), statuts, suppression avec nettoyage fichiers</td><td>Tous</td></tr>
+      <tr><td><strong>Projets</strong></td><td>Gestion des projets par catégorie (en service, en développement, futur), liaison infrastructure/partenaire</td><td>Tous</td></tr>
+      <tr><td><strong>Partenaires</strong></td><td>Gestion des partenaires internationaux, logo, domaine de coopération</td><td>Tous</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ====== SECTION 5 ====== -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="num">Section 05</div>
+    <h2>Base de données</h2>
+  </div>
+
+  <h3>5.1 Schéma — liste des 18 tables</h3>
+  <table>
+    <thead><tr><th>Table</th><th>Rôle</th><th>Colonnes clés</th></tr></thead>
+    <tbody>
+      <tr><td><code>users</code></td><td>Administrateurs back-office</td><td>role (super_admin/admin/redacteur), actif, tentatives_echouees</td></tr>
+      <tr><td><code>clients</code></td><td>Abonnés espace client</td><td>numero_client (CLI-YYYY-XXXXX), solde, verrouille_jusqua</td></tr>
+      <tr><td><code>infrastructures</code></td><td>Sites physiques de production/transport</td><td>type, statut, latitude, longitude, photo_principale</td></tr>
+      <tr><td><code>infrastructure_photos</code></td><td>Galerie multi-photos d'une infrastructure</td><td>infra_id (FK), fichier, legende, ordre</td></tr>
+      <tr><td><code>centrales</code></td><td>Unités de production rattachées à une infra</td><td>infrastructure_id (FK), type_production, puissance_mw</td></tr>
+      <tr><td><code>partenaires</code></td><td>Partenaires internationaux</td><td>pays, logo, domaine_cooperation</td></tr>
+      <tr><td><code>projets</code></td><td>Projets de l'ENERCA</td><td>categorie (en_service/en_developpement/futur), infrastructure_id (FK)</td></tr>
+      <tr><td><code>projets_partenaires</code></td><td>Liaison N-N projets ↔ partenaires</td><td>projet_id, partenaire_id</td></tr>
+      <tr><td><code>evenements_histoire</code></td><td>Timeline historique</td><td>annee_tri, a_confirmer, ordre</td></tr>
+      <tr><td><code>actualites</code></td><td>Articles du site</td><td>slug (unique), publie, auteur_id (FK users)</td></tr>
+      <tr><td><code>documents</code></td><td>Bibliothèque de fichiers PDF</td><td>categorie (8 types), fichier, taille_ko, telechargements</td></tr>
+      <tr><td><code>medias</code></td><td>Photos et vidéos par album</td><td>type (photo/video), album</td></tr>
+      <tr><td><code>factures</code></td><td>Factures des clients</td><td>numero_facture (unique), statut (payee/impayee/en_retard)</td></tr>
+      <tr><td><code>paiements</code></td><td>Transactions de paiement</td><td>moyen_paiement (4 types), statut (en_attente/valide/echoue)</td></tr>
+      <tr><td><code>consommations</code></td><td>Historique mensuel kWh par client</td><td>periode (YYYY-MM), unique(client_id, periode)</td></tr>
+      <tr><td><code>tickets_panne</code></td><td>Signalements de panne</td><td>numero_ticket (#ENERCA-YYYY-XXXX), statut (4 étapes), photo</td></tr>
+      <tr><td><code>tickets_panne_historique</code></td><td>Traçabilité des changements de statut</td><td>ticket_id (FK), statut, commentaire</td></tr>
+      <tr><td><code>notifications</code></td><td>Notifications client/admin</td><td>lu, client_id/user_id (FK)</td></tr>
+      <tr><td><code>donnees_production</code></td><td>Données tableau de bord énergétique</td><td>date_mesure (unique), hydraulique/solaire/thermique MW, est_donnee_demo</td></tr>
+      <tr><td><code>messages_contact</code></td><td>Messages du formulaire de contact</td><td>categorie (6 types), traite</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ====== SECTION 6 ====== -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="num">Section 06</div>
+    <h2>Sécurité</h2>
+  </div>
+  <table>
+    <thead><tr><th>Menace</th><th>Contre-mesure implémentée</th><th>Fichier</th></tr></thead>
+    <tbody>
+      <tr><td>Injection SQL</td><td>100% requêtes préparées PDO avec paramètres liés</td><td>config/database.php + toutes les pages</td></tr>
+      <tr><td>CSRF</td><td>Token aléatoire (bin2hex) dans chaque formulaire POST, vérifié avant traitement</td><td>config/securite.php</td></tr>
+      <tr><td>Brute-force mot de passe</td><td>Verrouillage 15 min après 5 tentatives (clients et admins)</td><td>client/connexion.php, admin/auth.php</td></tr>
+      <tr><td>XSS</td><td>Fonction e() = htmlspecialchars() sur toutes les sorties dynamiques</td><td>config/securite.php</td></tr>
+      <tr><td>Upload malveillant</td><td>Vérification extension + MIME réel (finfo), taille max, renommage aléatoire</td><td>admin/documents.php, admin/infrastructures.php, client/panne.php</td></tr>
+      <tr><td>Accès non autorisé admin</td><td>inc_auth_admin.php vérifie la session à chaque page back-office</td><td>admin/inc_auth_admin.php</td></tr>
+      <tr><td>Accès non autorisé client</td><td>inc_auth_client.php vérifie la session sur toutes les pages protégées</td><td>client/inc_auth_client.php</td></tr>
+      <tr><td>Clickjacking</td><td>Header X-Frame-Options: SAMEORIGIN</td><td>config/bootstrap.php</td></tr>
+      <tr><td>MIME sniffing</td><td>Header X-Content-Type-Options: nosniff</td><td>config/bootstrap.php</td></tr>
+      <tr><td>Fuite d'info technique</td><td>display_errors = 0 en production, erreurs loguées côté serveur uniquement</td><td>config/bootstrap.php</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ====== SECTION 7 ====== -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="num">Section 07</div>
+    <h2>Méthodologie Scrum — Organisation</h2>
+  </div>
+
+  <h3>7.1 Principes appliqués</h3>
+  <p>Le projet ENERCA a été conduit selon la méthodologie <strong>Scrum</strong>, framework agile itératif permettant de livrer de la valeur de façon incrémentale à chaque sprint. En tant que développeur junior seul sur le projet, les rôles ont été adaptés à une équipe réduite :</p>
+  <ul>
+    <li><strong>Product Owner</strong> : représenté par les exigences du client (ENERCA) formalisées dans le backlog</li>
+    <li><strong>Scrum Master + Développeur</strong> : le développeur junior assure les deux rôles</li>
+    <li><strong>Définition of Done (DoD)</strong> : une User Story est "Done" quand elle est codée, testée en local, et déployée sur InfinityFree sans erreur</li>
+  </ul>
+
+  <h3>7.2 Cérémonies Scrum utilisées</h3>
+  <table>
+    <thead><tr><th>Cérémonie</th><th>Fréquence</th><th>Durée</th><th>Objectif</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sprint Planning</strong></td><td>Début de chaque sprint</td><td>1h</td><td>Sélectionner les User Stories du backlog, estimer en story points, définir le Sprint Goal</td></tr>
+      <tr><td><strong>Daily Standup</strong></td><td>Chaque jour de développement</td><td>15 min</td><td>Répondre aux 3 questions : Qu'ai-je fait hier ? Que vais-je faire aujourd'hui ? Quels obstacles ?</td></tr>
+      <tr><td><strong>Sprint Review</strong></td><td>Fin de chaque sprint</td><td>30 min</td><td>Démonstration du livrable, validation par le Product Owner</td></tr>
+      <tr><td><strong>Sprint Retrospective</strong></td><td>Fin de chaque sprint</td><td>20 min</td><td>Ce qui a bien marché / ce qui doit s'améliorer / actions correctives</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.3 Estimation des story points</h3>
+  <p>Échelle de Fibonacci simplifiée utilisée : <strong>1 — 2 — 3 — 5 — 8 — 13</strong></p>
+  <div class="grid-2">
+    <div class="card-sm"><h4>1-2 points</h4><p>Page statique simple, correction de bug mineur, ajustement CSS</p></div>
+    <div class="card-sm"><h4>3-5 points</h4><p>Page avec formulaire, CRUD simple, intégration données BDD</p></div>
+    <div class="card-sm"><h4>8 points</h4><p>Module complet (espace client, module admin avec upload)</p></div>
+    <div class="card-sm"><h4>13 points</h4><p>Fonctionnalité complexe (carte interactive, timeline, dashboard graphiques)</p></div>
+  </div>
+</div>
+
+<!-- ====== SECTION 8 ====== -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="num">Section 08</div>
+    <h2>Sprints et backlog produit</h2>
+  </div>
+
+  <!-- SPRINT 1 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <h3>🏃 Sprint 1 — Fondations et site vitrine</h3>
+      <span style="font-size:0.85rem;color:#b9c8d8;">Semaine 1-2 · Vélocité : 34 points</span>
+    </div>
+    <div class="sprint-body">
+      <table>
+        <thead><tr><th>ID</th><th>User Story</th><th>Points</th><th>Priorité</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>US-01</td><td>En tant que visiteur, je veux voir une page d'accueil professionnelle avec les chiffres clés de l'ENERCA</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-02</td><td>En tant que visiteur, je veux naviguer via un menu responsive accessible sur mobile et desktop</td><td>3</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-03</td><td>En tant que visiteur, je veux consulter la page de présentation de l'ENERCA (missions, valeurs, organisation)</td><td>3</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-04</td><td>En tant que visiteur, je veux lire l'histoire de l'ENERCA sur une timeline interactive filtrée par période</td><td>8</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-05</td><td>En tant que visiteur, je veux découvrir les 4 activités de l'ENERCA avec ancres de navigation</td><td>2</td><td><span class="badge badge-med">Moyenne</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-06</td><td>En tant que visiteur, je veux que le site s'affiche correctement sur smartphone, tablette et desktop</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-07</td><td>En tant que développeur, je veux mettre en place la base de données MySQL avec les 20 tables du schéma</td><td>8</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SPRINT 2 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <h3>🏃 Sprint 2 — Infrastructures, actualités et documentation</h3>
+      <span style="font-size:0.85rem;color:#b9c8d8;">Semaine 3-4 · Vélocité : 38 points</span>
+    </div>
+    <div class="sprint-body">
+      <table>
+        <thead><tr><th>ID</th><th>User Story</th><th>Points</th><th>Priorité</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>US-08</td><td>En tant que visiteur, je veux voir une carte interactive des infrastructures ENERCA avec filtres par type</td><td>13</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-09</td><td>En tant que visiteur, je veux cliquer sur une infrastructure et voir sa fiche détaillée avec galerie photos</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-10</td><td>En tant que visiteur, je veux lire les actualités de l'ENERCA filtrées par catégorie avec pagination</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-11</td><td>En tant que visiteur, je veux télécharger des documents PDF depuis la bibliothèque numérique</td><td>3</td><td><span class="badge badge-med">Moyenne</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-12</td><td>En tant que visiteur, je veux voir les partenaires et les projets de l'ENERCA</td><td>3</td><td><span class="badge badge-med">Moyenne</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-13</td><td>En tant que visiteur, je veux consulter le tableau de bord énergétique avec graphiques Chart.js</td><td>8</td><td><span class="badge badge-med">Moyenne</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-14</td><td>En tant que visiteur, je veux envoyer un message via le formulaire de contact sécurisé</td><td>3</td><td><span class="badge badge-med">Moyenne</span></td><td><span class="badge badge-done">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SPRINT 3 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <h3>🏃 Sprint 3 — Espace client</h3>
+      <span style="font-size:0.85rem;color:#b9c8d8;">Semaine 5-6 · Vélocité : 35 points</span>
+    </div>
+    <div class="sprint-body">
+      <table>
+        <thead><tr><th>ID</th><th>User Story</th><th>Points</th><th>Priorité</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>US-15</td><td>En tant qu'abonné, je veux me connecter avec mon numéro client et mot de passe de façon sécurisée</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-16</td><td>En tant qu'abonné connecté, je veux voir mon solde, ma dernière facture et ma consommation sur un dashboard</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-17</td><td>En tant qu'abonné, je veux consulter l'historique de mes factures avec leur statut de paiement</td><td>3</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-18</td><td>En tant qu'abonné, je veux effectuer une demande de paiement en choisissant mon moyen préféré</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-19</td><td>En tant qu'usager (avec ou sans compte), je veux signaler une panne et recevoir un numéro de ticket</td><td>8</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-20</td><td>En tant qu'usager, je veux suivre l'avancement de mon ticket de panne (4 étapes visuelles)</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-21</td><td>En tant qu'abonné, je veux consulter mon historique de consommation mensuelle en kWh</td><td>2</td><td><span class="badge badge-med">Moyenne</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-22</td><td>En tant qu'abonné, je veux uploader une photo avec mon signalement de panne (JPG/PNG/WebP)</td><td>2</td><td><span class="badge badge-low">Basse</span></td><td><span class="badge badge-done">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SPRINT 4 -->
+  <div class="sprint-block">
+    <div class="sprint-header">
+      <h3>🏃 Sprint 4 — Back-office admin et déploiement</h3>
+      <span style="font-size:0.85rem;color:#b9c8d8;">Semaine 7-8 · Vélocité : 47 points</span>
+    </div>
+    <div class="sprint-body">
+      <table>
+        <thead><tr><th>ID</th><th>User Story</th><th>Points</th><th>Priorité</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td>US-23</td><td>En tant qu'admin, je veux voir un tableau de bord avec les statistiques clés du site</td><td>3</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-24</td><td>En tant qu'admin, je veux gérer les clients (CRUD, reset mdp, activation/désactivation)</td><td>8</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-25</td><td>En tant que rédacteur, je veux créer, modifier et publier des actualités avec catégorie et slug</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-26</td><td>En tant qu'admin, je veux uploader des documents PDF dans la bibliothèque numérique</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-27</td><td>En tant qu'admin, je veux gérer les infrastructures avec photo principale et galerie multi-photos</td><td>13</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-28</td><td>En tant que super_admin, je veux gérer les comptes utilisateurs du back-office avec attribution des rôles</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-29</td><td>En tant que développeur, je veux déployer le site sur InfinityFree avec base MySQL configurée</td><td>5</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+          <tr><td>US-30</td><td>En tant que développeur, je veux corriger les erreurs 404 liées aux chemins absolus sur Linux</td><td>3</td><td><span class="badge badge-high">Haute</span></td><td><span class="badge badge-done">Done</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SECTION 9 ====== -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="num">Section 09</div>
+    <h2>Daily Standup — Journal de bord</h2>
+  </div>
+  <p>Chaque daily répond aux <strong>3 questions Scrum</strong> : ce qui a été fait, ce qui est prévu, et les obstacles rencontrés.</p>
+
+  <h3>Sprint 1 — Fondations</h3>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J1</div>
+      <div><div class="day-title">Initialisation du projet</div><div class="day-subtitle">Sprint 1 · Semaine 1</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Création de la structure de dossiers du projet (config/, includes/, pages/, client/, admin/, assets/). Rédaction du schéma BDD initial sur papier.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder config/database.php (connexion PDO singleton), config/securite.php (fonctions CSRF, e(), journaliser()), config/bootstrap.php. Importer enerca.sql en local (WAMP).</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Aucun.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J2</div>
+      <div><div class="day-title">Header, Footer et page d'accueil</div><div class="day-subtitle">Sprint 1 · Semaine 1</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Fichiers config/ complets et testés. Base de données importée avec succès en local. Connexion PDO validée.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Créer includes/header.php avec navigation responsive, includes/footer.php. Démarrer index.php (section Hero, chiffres clés animés). Créer assets/css/style.css avec les variables CSS et le système de grille.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Définition de BASE_URL : choix de laisser vide pour production à la racine, ou d'utiliser /enerca pour le développement local. Solution : utiliser /enerca en local et corriger avant déploiement.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J3</div>
+      <div><div class="day-title">Pages institutionnelles</div><div class="day-subtitle">Sprint 1 · Semaine 1</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Header/footer fonctionnels et responsives. index.php terminée avec hero animé, statistiques count-up, sections actualités dynamiques. CSS variables et grille prêts.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder pages/enerca.php (présentation, missions, valeurs, organisation). Démarrer pages/histoire.php avec timeline statique en attendant les données BDD.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Aucun.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J4</div>
+      <div><div class="day-title">Timeline interactive</div><div class="day-subtitle">Sprint 1 · Semaine 2</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>pages/enerca.php et pages/activites.php terminées. Structure timeline HTML créée.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Connecter la timeline à la BDD (table evenements_histoire). Coder assets/js/timeline.js : filtres par période, modal détail, animations reveal au scroll. Insérer les données de référence dans la BDD.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Les dates historiques de l'ENERCA ne sont pas toutes confirmées officiellement. Décision : ajouter un champ <code>a_confirmer</code> et afficher un badge "À confirmer" sur les données incertaines.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J5</div>
+      <div><div class="day-title">Responsive CSS et animations</div><div class="day-subtitle">Sprint 1 · Semaine 2</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Timeline complète et fonctionnelle, données BDD insérées (12 événements historiques). Modal détail opérationnel.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Créer assets/css/responsive.css (breakpoints 768px, 1024px). Créer assets/css/animations.css (reveal, circuit-path, count-up). Tester sur Chrome DevTools mobile.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Menu burger mobile : gestion du z-index et de l'overlay. Résolu en JS dans main.js.</p></div>
+  </div>
+
+  <h3>Sprint 2 — Infrastructures et contenu</h3>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J6</div>
+      <div><div class="day-title">Carte Leaflet des infrastructures</div><div class="day-subtitle">Sprint 2 · Semaine 3</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Sprint 1 validé. CSS responsive terminé. Site vitrine de base fonctionnel en local.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Intégrer Leaflet.js via CDN. Coder pages/infrastructures.php : récupération BDD, injection données JSON en JavaScript, carte avec marqueurs par type. Coder assets/js/map.js.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Passage des données PHP vers JS sans XSS : utilisation de <code>json_encode(..., JSON_UNESCAPED_UNICODE)</code> dans une balise &lt;script&gt;. Nettoyage des doublons PDO (indices numériques) avant encodage.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J7</div>
+      <div><div class="day-title">Galerie photos infrastructures + modal</div><div class="day-subtitle">Sprint 2 · Semaine 3</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Carte Leaflet fonctionnelle avec 7 marqueurs, filtres par type actifs, popup au clic.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Créer la table infrastructure_photos. Ajouter les fiches-cartes cliquables sous la carte. Coder le modal détail infrastructure avec galerie photos. Adapter map.js pour synchroniser carte ↔ fiches.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Aucun obstacle majeur. Attention à l'ordre des photos (champ <code>ordre</code> dans la BDD).</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J8</div>
+      <div><div class="day-title">Actualités, documentation, partenaires</div><div class="day-subtitle">Sprint 2 · Semaine 3-4</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Modal infrastructure avec galerie opérationnel. Synchronisation carte/fiches validée.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder pages/actualites.php (liste paginée + vue article). Coder pages/documentation.php (tableau filtrable). Coder pages/partenaires.php et pages/projets.php avec fallback statique si BDD vide.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Pagination SQL avec LIMIT/OFFSET : attention au calcul du total avec les mêmes filtres. Résolu avec deux requêtes préparées (COUNT puis SELECT).</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J9</div>
+      <div><div class="day-title">Tableau de bord énergétique + Chart.js</div><div class="day-subtitle">Sprint 2 · Semaine 4</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Actualités, documentation, partenaires et projets terminés avec fallback statique fonctionnel.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder pages/tableau-de-bord.php. Intégrer Chart.js (CDN). Coder dashboard.js : graphique donut répartition production + graphique ligne historique 30 jours. Insérer données de démonstration en BDD.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Données de production inexistantes pour l'instant. Solution : champ <code>est_donnee_demo = 1</code> avec bandeau d'avertissement visible.</p></div>
+  </div>
+
+  <h3>Sprint 3 — Espace client</h3>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J10</div>
+      <div><div class="day-title">Authentification client sécurisée</div><div class="day-subtitle">Sprint 3 · Semaine 5</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Sprint 2 validé. Toutes les pages publiques opérationnelles.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder client/connexion.php avec password_verify(), verrouillage 5 tentatives, session_regenerate_id(). Coder client/inc_auth_client.php pour protéger toutes les pages privées. Coder client/deconnexion.php.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Message d'erreur générique volontaire : ne pas indiquer si c'est le numéro client ou le mot de passe qui est faux (évite l'énumération).</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J11</div>
+      <div><div class="day-title">Dashboard client, factures, consommation</div><div class="day-subtitle">Sprint 3 · Semaine 5</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Connexion client sécurisée. Système de session et verrou anti-brute-force testés et validés.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder client/dashboard.php (KPI solde/facture/conso, accès rapide, liste tickets). Coder client/factures.php et client/consommation.php.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Aucun. Insérer un client de démonstration en BDD pour valider : <code>CLI-2025-DEMO1</code> / <code>test1234</code>.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J12</div>
+      <div><div class="day-title">Signalement de panne avec upload photo</div><div class="day-subtitle">Sprint 3 · Semaine 6</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Dashboard client, factures et consommation terminés. Tests avec compte démo OK.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder client/panne.php : formulaire public sans connexion obligatoire, génération du numéro ticket #ENERCA-YYYY-XXXX, upload photo avec validation MIME réelle, suivi 4 étapes. Coder client/paiement.php.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Validation MIME réelle des images uploadées : utiliser <code>finfo(FILEINFO_MIME_TYPE)</code> et non se fier à l'extension seule. Taille max 5 Mo côté serveur ET indication dans le formulaire.</p></div>
+  </div>
+
+  <h3>Sprint 4 — Back-office et déploiement</h3>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J13</div>
+      <div><div class="day-title">Back-office : authentification et layout</div><div class="day-subtitle">Sprint 4 · Semaine 7</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Sprint 3 validé. Espace client complet et fonctionnel.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder admin/auth.php (connexion super_admin). Coder admin/inc_auth_admin.php (protection toutes pages admin). Coder admin/inc_layout_top.php et inc_layout_bottom.php (sidebar, topbar). Créer assets/css/admin.css.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Séparation des rôles : super_admin voit tout, admin gère les clients, rédacteur gère le contenu. Implémentation par vérification <code>$adminCourant['role']</code> en début de chaque action sensible.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J14</div>
+      <div><div class="day-title">CRUD clients, actualités, documents</div><div class="day-subtitle">Sprint 4 · Semaine 7</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Layout admin terminé. Connexion super_admin fonctionnelle. Dashboard avec stats globales.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder admin/clients.php (CRUD complet + recherche + pagination + reset MDP). Coder admin/actualites.php (création/édition/publication). Coder admin/documents.php (upload PDF avec validation).</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Génération du numéro client unique (CLI-AAAA-XXXXX) : boucle do/while pour s'assurer de l'unicité en base. Réinitialisation MDP : générer un mot de passe lisible temporaire et l'afficher en flash message.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J15</div>
+      <div><div class="day-title">Gestion infrastructures avec galerie + déploiement</div><div class="day-subtitle">Sprint 4 · Semaine 8</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Modules clients, actualités, documents terminés et testés. Tous les CRUD fonctionnels.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Coder admin/infrastructures.php (CRUD + upload photo principale + galerie multi-photos + gestion légendes). Créer script installer_admin.php pour déploiement. Configurer database.php pour InfinityFree.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p>Upload multiple (galerie) : utilisation de <code>$_FILES['photos_galerie']['name']</code> comme tableau. Nettoyage des fichiers physiques lors de la suppression d'une infrastructure.</p></div>
+  </div>
+
+  <div class="daily-card">
+    <div class="day-header">
+      <div class="day-num">J16</div>
+      <div><div class="day-title">Déploiement InfinityFree — Correction erreurs 404</div><div class="day-subtitle">Sprint 4 · Semaine 8</div></div>
+    </div>
+    <div class="daily-section"><strong>✅ Fait hier</strong><p>Module infrastructures complet. Script installer_admin.php créé. Upload FTP du projet effectué.</p></div>
+    <div class="daily-section"><strong>🎯 Objectif aujourd'hui</strong><p>Diagnostiquer les erreurs 404 sur InfinityFree. Identifier la cause : BASE_URL défini à '/ENERCA' au lieu de '' (chaîne vide). Corriger config/bootstrap.php. Re-uploader. Importer enerca_infinityfree.sql via phpMyAdmin. Créer le compte admin via installer_admin.php.</p></div>
+    <div class="daily-section"><strong>🚧 Obstacles</strong><p><strong>Problème 1 — Erreurs 404 :</strong> BASE_URL contenait '/ENERCA' (chemin local WAMP). Sur InfinityFree (Linux, site à la racine), les liens généraient /ENERCA/pages/contact.php au lieu de /pages/contact.php. Correction : BASE_URL = ''.<br><br>
+    <strong>Problème 2 — Connexion BDD :</strong> Un retour à la ligne parasite dans la valeur DB_HOST empêchait la connexion MySQL. Identifié visuellement dans le code, corrigé en supprimant le saut de ligne.<br><br>
+    <strong>Problème 3 — Import SQL :</strong> Le fichier enerca.sql contient CREATE DATABASE et USE enerca incompatibles avec InfinityFree (la base existe déjà avec un nom imposé type if0_XXXXXXX_enerca). Création d'un fichier enerca_infinityfree.sql sans ces instructions.</p></div>
+  </div>
+</div>
+
+<!-- ====== SECTION 10 ====== -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="num">Section 10</div>
+    <h2>Déploiement sur InfinityFree</h2>
+  </div>
+  <p>Procédure complète pour mettre le site en ligne depuis un environnement local WAMP vers l'hébergement mutualisé InfinityFree.</p>
+
+  <h3>Étape 1 — Créer l'hébergement et la base de données</h3>
+  <div class="step-block">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h4>Panel InfinityFree → MySQL Databases</h4>
+      <p>Créer une nouvelle base de données. InfinityFree impose un nom préfixé : <code>if0_XXXXXXXX_nomchoisi</code>. Notez les 4 informations fournies :</p>
+      <ul>
+        <li><strong>Database Host</strong> : ex. <code>sql311.infinityfree.com</code></li>
+        <li><strong>Database Name</strong> : ex. <code>if0_42650273_enerca</code></li>
+        <li><strong>Database User</strong> : ex. <code>if0_42650273</code></li>
+        <li><strong>Database Password</strong> : mot de passe défini lors de la création</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h4>Mettre à jour config/database.php</h4>
+      <div class="code-block">define('DB_HOST', getenv('ENERCA_DB_HOST') ?: '<span class="c">sql311.infinityfree.com</span>');
+define('DB_NAME', getenv('ENERCA_DB_NAME') ?: '<span class="c">if0_42650273_enerca</span>');
+define('DB_USER', getenv('ENERCA_DB_USER') ?: '<span class="c">if0_42650273</span>');
+define('DB_PASS', getenv('ENERCA_DB_PASS') ?: '<span class="c">VotreMotDePasse</span>');</div>
+      <div class="alert-box alert-warn">⚠️ Vérifier l'absence de saut de ligne dans les valeurs. Un retour à la ligne invisible dans DB_HOST empêche la connexion.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h4>Mettre à jour config/bootstrap.php</h4>
+      <div class="code-block"><span class="c">// Site déployé à la racine du domaine → BASE_URL = chaîne vide</span>
+define('BASE_URL', '');</div>
+      <div class="alert-box alert-warn">⚠️ En développement local WAMP, BASE_URL était '/enerca'. Remettre à '' avant chaque déploiement.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h4>Importer la base de données via phpMyAdmin</h4>
+      <p>Dans le panel InfinityFree → <strong>phpMyAdmin</strong> → sélectionner la base créée → onglet <strong>Importer</strong> → choisir <code>database/enerca_infinityfree.sql</code> → Exécuter.</p>
+      <div class="alert-box alert-info">ℹ️ Utiliser <code>enerca_infinityfree.sql</code> (sans CREATE DATABASE ni USE) et non <code>enerca.sql</code> qui génèrerait des erreurs sur hébergement mutualisé.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h4>Uploader les fichiers via FTP ou gestionnaire de fichiers</h4>
+      <p>Uploader l'intégralité du projet dans le dossier <code>htdocs/</code> (ou équivalent) de InfinityFree. Vérifier que <code>index.php</code> est bien à la racine.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">6</div>
+    <div class="step-content">
+      <h4>Créer le premier compte administrateur</h4>
+      <p>Ouvrir dans le navigateur : <code>https://enerca.freehosting.dev/database/installer_admin.php</code></p>
+      <p>Saisir la clé secrète définie dans le fichier, remplir nom / e-mail / mot de passe (min. 10 caractères) et valider.</p>
+      <div class="alert-box alert-warn">⚠️ Supprimer <code>installer_admin.php</code> du serveur immédiatement après la création du compte.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">7</div>
+    <div class="step-content">
+      <h4>Se connecter à l'administration</h4>
+      <p>Accéder à : <code>https://enerca.freehosting.dev/admin/auth.php</code> avec les identifiants créés à l'étape précédente.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">8</div>
+    <div class="step-content">
+      <h4>Créer le client de démonstration (optionnel)</h4>
+      <p>Depuis phpMyAdmin, exécuter :</p>
+      <div class="code-block">INSERT INTO clients (numero_client, nom, prenom, mot_de_passe, actif)
+VALUES (
+  'CLI-2025-DEMO1', 'Demo', 'Client',
+  <span class="c">'$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'</span>, <span class="c">-- = test1234</span>
+  1
+);</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SECTION 11 ====== -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="num">Section 11</div>
+    <h2>Recette et tests</h2>
+  </div>
+
+  <h3>11.1 Checklist de recette fonctionnelle</h3>
+  <table>
+    <thead><tr><th>Scénario</th><th>Résultat attendu</th><th>Statut</th></tr></thead>
+    <tbody>
+      <tr><td>Ouvrir la page d'accueil</td><td>Hero, chiffres, sections visibles, pas d'erreur PHP</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Cliquer sur chaque lien du menu</td><td>Toutes les pages se chargent sans erreur 404</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Ouvrir la carte des infrastructures</td><td>7 marqueurs visibles, filtres fonctionnels, modal au clic</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Se connecter espace client</td><td>CLI-2025-DEMO1 / test1234 → dashboard client</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Signaler une panne sans connexion</td><td>Formulaire accessible, ticket généré, numéro affiché</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Envoyer le formulaire de contact</td><td>Message enregistré en BDD, confirmation affichée</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Se connecter en admin</td><td>/admin/auth.php → dashboard admin avec statistiques</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Créer une actualité depuis l'admin</td><td>Article créé, slug généré, visible sur /pages/actualites.php si publiée</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Uploader un document PDF</td><td>PDF visible dans la bibliothèque, téléchargeable</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Modifier une infrastructure + ajouter photo</td><td>Photo principale et galerie mises à jour</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Tenter 6 connexions erronées</td><td>Compte verrouillé 15 minutes, message affiché</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Soumettre un formulaire sans token CSRF</td><td>Rejeté avec erreur de sécurité</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+      <tr><td>Affichage mobile (375px)</td><td>Menu burger, mise en page adaptée, textes lisibles</td><td><span class="badge badge-done">✓ OK</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.2 Rétrospective Sprint 4</h3>
+  <div class="grid-2" style="margin-top:12px;">
+    <div class="card-sm" style="border-left:3px solid var(--success);">
+      <h4>✅ Ce qui a bien fonctionné</h4>
+      <ul style="margin:0;padding-left:18px;">
+        <li>Architecture modulaire (header/footer réutilisables)</li>
+        <li>Système de fallback statique si BDD vide</li>
+        <li>Gestion sécurisée des uploads</li>
+        <li>Déploiement réussi malgré les contraintes InfinityFree</li>
+      </ul>
+    </div>
+    <div class="card-sm" style="border-left:3px solid var(--danger);">
+      <h4>⚠️ Points d'amélioration</h4>
+      <ul style="margin:0;padding-left:18px;">
+        <li>BASE_URL à synchroniser entre local et prod → prévoir un fichier .env</li>
+        <li>Pas d'envoi d'e-mail transactionnel (SMTP non disponible)</li>
+        <li>Tests unitaires absents → à implémenter en phase 2</li>
+        <li>Intégration paiement mobile money à finaliser</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SECTION 12 ====== -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="num">Section 12</div>
+    <h2>Glossaire</h2>
+  </div>
+  <table>
+    <thead><tr><th>Terme</th><th>Définition</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Scrum</strong></td><td>Framework agile de développement itératif basé sur des sprints, des rôles (PO, SM, Dev) et des cérémonies (planning, daily, review, retro)</td></tr>
+      <tr><td><strong>Sprint</strong></td><td>Itération de développement de durée fixe (ici 2 semaines) produisant un incrément potentiellement livrable</td></tr>
+      <tr><td><strong>Backlog produit</strong></td><td>Liste priorisée de toutes les fonctionnalités souhaitées (User Stories), maintenue par le Product Owner</td></tr>
+      <tr><td><strong>User Story</strong></td><td>Description d'une fonctionnalité du point de vue d'un utilisateur : "En tant que [rôle], je veux [action] afin de [bénéfice]"</td></tr>
+      <tr><td><strong>Daily Standup</strong></td><td>Réunion quotidienne de 15 minutes répondant à : qu'ai-je fait hier, que vais-je faire aujourd'hui, quels sont mes obstacles</td></tr>
+      <tr><td><strong>Story Points</strong></td><td>Unité relative d'estimation de la complexité d'une User Story (Fibonacci : 1, 2, 3, 5, 8, 13)</td></tr>
+      <tr><td><strong>Definition of Done</strong></td><td>Critères qu'une User Story doit satisfaire pour être considérée terminée</td></tr>
+      <tr><td><strong>PDO</strong></td><td>PHP Data Objects — couche d'abstraction PHP pour les accès base de données, obligatoirement via requêtes préparées</td></tr>
+      <tr><td><strong>CSRF</strong></td><td>Cross-Site Request Forgery — attaque qui force l'utilisateur à exécuter une action non souhaitée. Contré par un token secret dans chaque formulaire</td></tr>
+      <tr><td><strong>BASE_URL</strong></td><td>Constante PHP définissant le préfixe de tous les liens du site. Vide ('') si déployé à la racine du domaine</td></tr>
+      <tr><td><strong>InfinityFree</strong></td><td>Hébergement web mutualisé gratuit utilisé pour ce projet. Serveur Linux Apache, MySQL, PHP 8. Pas d'accès SSH</td></tr>
+      <tr><td><strong>WAMP</strong></td><td>Environnement de développement local Windows : Apache + MySQL + PHP. Utilisé pour coder et tester avant déploiement</td></tr>
+      <tr><td><strong>ENERCA</strong></td><td>Énergie Centrafricaine — entreprise nationale de production, transport et distribution d'électricité en République centrafricaine, créée le 25 octobre 1967</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PIED DE PAGE -->
+<hr>
+<div style="text-align:center;color:#8a9ab0;font-size:0.82rem;padding:20px 0 40px;">
+  <strong style="color:var(--blue);">ENERCA — Énergie Centrafricaine</strong> · Site officiel v1.0<br>
+  Document généré le 14/08/2026 · Développé avec la méthode Scrum<br>
+  <em>Ce document est à usage interne et pédagogique.</em>
+</div>
+
+</div><!-- .page -->
+</body>
+</html>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Page d'accueil -->
+    <url>
+        <loc>https://enerca.rf.gd/</loc>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <!-- L'ENERCA -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/enerca.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Histoire -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/histoire.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- Infrastructures -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/infrastructures.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Projets -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/projets.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Partenaires -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/partenaires.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <!-- Actualités -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/actualites.php</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Documentation -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/documentation.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <!-- Média -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/media.php</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <!-- Contact -->
+    <url>
+        <loc>https://enerca.rf.gd/pages/contact.php</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+</urlset>

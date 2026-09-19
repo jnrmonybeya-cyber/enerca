@@ -1,0 +1,69 @@
+# ================================================================
+# ENERCA — Configuration Apache (.htaccess)
+# ================================================================
+
+# ---------------------------------------------------------------
+# Pages d'erreur personnalisées (masque l'hébergeur)
+# ---------------------------------------------------------------
+ErrorDocument 404 /pages/404.php
+ErrorDocument 403 /pages/403.php
+ErrorDocument 500 /pages/404.php
+
+# ---------------------------------------------------------------
+# Pas de listing des dossiers
+# ---------------------------------------------------------------
+Options -Indexes
+
+# ---------------------------------------------------------------
+# Réécriture d'URL + HTTPS + blocage dossiers sensibles
+# ---------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirection HTTP → HTTPS (ignorée sur localhost/WAMP)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP_HOST} !^localhost$ [NC]
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1$ [NC]
+    RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Bloquer l'accès direct aux dossiers sensibles
+    RewriteRule ^config/           - [F,L]
+    RewriteRule ^database/         - [F,L]
+    RewriteRule ^includes/         - [F,L]
+    RewriteRule ^config_local\.php$ - [F,L]
+
+    # Bloquer les fichiers à extension dangereuse dans uploads
+    RewriteRule ^assets/uploads/.*\.(php[0-9]?|phtml|phar|cgi|pl|sh|py|exe|bat)$ - [F,L]
+</IfModule>
+
+# ---------------------------------------------------------------
+# En-têtes de sécurité HTTP
+# ---------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://unpkg.com https://*.tile.openstreetmap.org https://img.youtube.com https://vumbnail.com https://i.vimeocdn.com; frame-src https://www.youtube.com https://player.vimeo.com; connect-src 'self' https://*.tile.openstreetmap.org; object-src 'none'; base-uri 'self';"
+</IfModule>
+
+# ---------------------------------------------------------------
+# Compression Gzip
+# ---------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain
+</IfModule>
+
+# ---------------------------------------------------------------
+# Cache navigateur pour les fichiers statiques
+# ---------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                "access plus 1 month"
+    ExpiresByType application/javascript  "access plus 1 month"
+    ExpiresByType image/jpeg              "access plus 1 year"
+    ExpiresByType image/png               "access plus 1 year"
+    ExpiresByType image/webp              "access plus 1 year"
+    ExpiresByType image/svg+xml           "access plus 1 year"
+</IfModule>

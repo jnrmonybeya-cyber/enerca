@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cahier des Charges — Site Web ENERCA 2.0</title>
+<style>
+/* ============================================================
+   CAHIER DES CHARGES ENERCA 2.0 — Styles
+   ============================================================ */
+:root {
+  --blue-900: #001a4d;
+  --blue-700: #003087;
+  --blue-600: #1553a3;
+  --blue-100: #dbeafe;
+  --gold:     #F5A623;
+  --gold-light: #fff8ec;
+  --red:      #E8001C;
+  --gray-50:  #f6f8fb;
+  --gray-100: #eaf0f6;
+  --gray-200: #d7e0ea;
+  --gray-600: #55677c;
+  --gray-800: #223142;
+  --success:  #166534;
+  --success-bg: #dcfce7;
+  --warning:  #92400e;
+  --warning-bg: #fef3c7;
+  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--gray-800);
+  background: #fff;
+  margin: 0;
+  padding: 0;
+}
+a { color: var(--blue-600); }
+code {
+  font-family: var(--mono);
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: .88em;
+}
+
+/* ---- Couverture ---- */
+.cover {
+  background: linear-gradient(135deg, var(--blue-900) 0%, #0f3460 60%, #1a1a5e 100%);
+  color: #fff;
+  padding: 72px 64px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: rgba(245,166,35,.08);
+  border-radius: 50%;
+}
+.cover-badge {
+  display: inline-block;
+  background: rgba(245,166,35,.18);
+  color: var(--gold);
+  border: 1px solid rgba(245,166,35,.35);
+  border-radius: 100px;
+  padding: 4px 16px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.cover h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 12px;
+  color: #fff;
+}
+.cover h1 span { color: var(--gold); }
+.cover-sub {
+  font-size: 1.1rem;
+  color: #9db3c9;
+  margin-bottom: 32px;
+  max-width: 600px;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.cover-meta-item {
+  font-size: .82rem;
+  color: #7c93ab;
+}
+.cover-meta-item strong {
+  display: block;
+  color: #d0e0ee;
+  font-size: .9rem;
+  margin-bottom: 2px;
+}
+.cover-logo {
+  position: absolute;
+  top: 40px; right: 64px;
+  width: 160px;
+  opacity: .15;
+  font-size: 6rem;
+  line-height: 1;
+  text-align: center;
+}
+
+/* ---- Sommaire ---- */
+.toc {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  padding: 32px 40px;
+  margin: 40px 64px;
+}
+.toc h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--gray-600);
+  margin: 0 0 16px;
+}
+.toc ol {
+  margin: 0; padding-left: 20px;
+  columns: 2;
+  gap: 32px;
+}
+.toc li { margin-bottom: 6px; }
+.toc a {
+  color: var(--blue-600);
+  text-decoration: none;
+  font-size: .92rem;
+}
+.toc a:hover { text-decoration: underline; }
+.toc .toc-sub {
+  padding-left: 16px;
+  list-style: disc;
+}
+.toc .toc-sub li { margin-bottom: 3px; }
+.toc .toc-sub a { color: var(--gray-600); font-size: .86rem; }
+
+/* ---- Corps du document ---- */
+.doc { padding: 0 64px 80px; max-width: 1100px; }
+
+/* ---- Sections ---- */
+.chapter {
+  margin-bottom: 56px;
+  padding-top: 16px;
+}
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid var(--blue-100);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+}
+.chapter-num {
+  background: var(--blue-900);
+  color: var(--gold);
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.chapter h2 {
+  font-size: 1.5rem;
+  color: var(--blue-900);
+  margin: 0;
+}
+h3 {
+  font-size: 1.1rem;
+  color: var(--blue-700);
+  margin: 24px 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--gold);
+}
+h4 {
+  font-size: .95rem;
+  color: var(--gray-800);
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+p { margin: 0 0 12px; color: var(--gray-800); }
+
+/* ---- Tableaux ---- */
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+}
+thead tr { background: var(--blue-900); color: #fff; }
+thead th { padding: 10px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) { background: var(--gray-50); }
+tbody tr:hover { background: var(--blue-100); }
+tbody td { padding: 9px 14px; border-bottom: 1px solid var(--gray-200); vertical-align: top; }
+tbody td:first-child { font-weight: 600; }
+
+/* ---- Listes ---- */
+ul.feat, ol.feat {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+ul.feat li, ol.feat li { margin-bottom: 6px; color: var(--gray-800); }
+ul.feat li::marker { color: var(--gold); }
+
+/* ---- Cartes fonctionnalités ---- */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.feat-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 18px 20px;
+  border-top: 3px solid var(--blue-600);
+}
+.feat-card.gold { border-top-color: var(--gold); }
+.feat-card.green { border-top-color: #16a34a; }
+.feat-card.red { border-top-color: var(--red); }
+.feat-card-title {
+  font-weight: 700;
+  color: var(--blue-900);
+  margin-bottom: 8px;
+  font-size: .95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.feat-card ul {
+  margin: 0; padding-left: 16px;
+  font-size: .84rem;
+  color: var(--gray-600);
+}
+.feat-card ul li { margin-bottom: 4px; }
+
+/* ---- Badges / tags ---- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.badge-blue { background: var(--blue-100); color: var(--blue-700); }
+.badge-gold { background: var(--gold-light); color: #7a5300; border: 1px solid #f5c46655; }
+.badge-green { background: var(--success-bg); color: var(--success); }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-gray { background: var(--gray-100); color: var(--gray-600); }
+
+/* ---- Alertes / blocs info ---- */
+.info-box {
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: .9rem;
+}
+.info-box.blue { background: #eff6ff; border-left: 4px solid var(--blue-600); color: #1e3a5f; }
+.info-box.gold { background: var(--gold-light); border-left: 4px solid var(--gold); color: #7a5300; }
+.info-box.green { background: var(--success-bg); border-left: 4px solid #16a34a; color: var(--success); }
+.info-box.red { background: #fee2e2; border-left: 4px solid var(--red); color: #991b1b; }
+
+/* ---- Rôle box ---- */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.role-card {
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font-size: .88rem;
+}
+.role-card-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.role-card ul { margin: 0; padding-left: 16px; color: var(--gray-600); }
+.role-card ul li { margin-bottom: 3px; }
+.role-super { border-top: 3px solid #7c3aed; }
+.role-admin { border-top: 3px solid var(--blue-600); }
+.role-redacteur { border-top: 3px solid #16a34a; }
+
+/* ---- Fiche fichier ---- */
+.file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+  margin: 12px 0 24px;
+}
+.file-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  font-size: .85rem;
+  background: var(--gray-50);
+}
+.file-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.file-name {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--blue-700);
+  font-size: .82rem;
+  display: block;
+  margin-bottom: 2px;
+}
+.file-desc { color: var(--gray-600); }
+
+/* ---- DB schema ---- */
+.db-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+.db-table {
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: .83rem;
+}
+.db-table-head {
+  background: var(--blue-900);
+  color: var(--gold);
+  padding: 8px 14px;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+.db-table-body { padding: 10px 14px; background: #fff; }
+.db-table-body span {
+  display: block;
+  color: var(--gray-600);
+  margin-bottom: 3px;
+  padding-left: 10px;
+  position: relative;
+}
+.db-table-body span::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--gray-200);
+}
+
+/* ---- Séparateur de page ---- */
+.page-break { border: none; border-top: 2px dashed var(--gray-200); margin: 48px 0; }
+
+/* ---- Pied de page ---- */
+footer {
+  background: var(--blue-900);
+  color: #7c93ab;
+  text-align: center;
+  padding: 24px;
+  font-size: .82rem;
+}
+footer strong { color: var(--gold); }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .cover, .toc { padding: 32px 24px; margin: 0; }
+  .doc { padding: 0 24px 48px; }
+  .toc ol { columns: 1; }
+  .cover-logo { display: none; }
+}
+@media print {
+  .chapter { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     COUVERTURE
+     ============================================================ -->
+<div class="cover">
+  <div class="cover-logo">⚡</div>
+  <div class="cover-badge">Document officiel</div>
+  <h1>ENERCA 2.0<br><span>Cahier des Charges</span><br>Site Web Officiel</h1>
+  <p class="cover-sub">Analyse complète des fonctionnalités, architecture technique, rôle de chaque composant et valeur ajoutée pour l'Énergie Centrafricaine.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Version</strong>2.0 — Édition complète</div>
+    <div class="cover-meta-item"><strong>Date</strong>Septembre 2026</div>
+    <div class="cover-meta-item"><strong>Auteur</strong>MONY-BEYA Ben Mobebi Junior</div>
+    <div class="cover-meta-item"><strong>Client</strong>ENERCA — Énergie Centrafricaine</div>
+    <div class="cover-meta-item"><strong>Technologie</strong>PHP 8 · MySQL · HTML5 · CSS3 · JS</div>
+    <div class="cover-meta-item"><strong>Hébergement</strong>InfinityFree / Mutualisé</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SOMMAIRE
+     ============================================================ -->
+<div class="toc">
+  <h2>📋 Sommaire</h2>
+  <ol>
+    <li><a href="#s1">Présentation du projet</a></li>
+    <li><a href="#s2">Contexte &amp; enjeux</a></li>
+    <li><a href="#s3">Architecture générale</a></li>
+    <li><a href="#s4">Fonctionnalités — Site public</a></li>
+    <li><a href="#s5">Fonctionnalités — Back-office admin</a></li>
+    <li><a href="#s6">Base de données</a></li>
+    <li><a href="#s7">Sécurité</a></li>
+    <li><a href="#s8">Assets front-end</a></li>
+    <li><a href="#s9">Rôle de chaque fichier</a></li>
+    <li><a href="#s10">Importance &amp; valeur ajoutée</a></li>
+    <li><a href="#s11">Contraintes &amp; bonnes pratiques</a></li>
+    <li><a href="#s12">Évolutions recommandées</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================
+     CORPS DU DOCUMENT
+     ============================================================ -->
+<div class="doc">
+
+  <!-- ==================== 1. PRÉSENTATION ==================== -->
+  <div class="chapter" id="s1">
+    <div class="chapter-header">
+      <div class="chapter-num">1</div>
+      <h2>Présentation du projet</h2>
+    </div>
+
+    <p><strong>ENERCA 2.0</strong> est le site web officiel de l'Énergie Centrafricaine (ENERCA), l'entreprise nationale chargée de la production, du transport, de la distribution et de la commercialisation de l'électricité en République Centrafricaine depuis le 25 octobre 1967.</p>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-card-title">⚡ Périmètre métier</div>
+        <ul>
+          <li>Production hydroélectrique (Boali I, II, II Bis)</li>
+          <li>Production solaire (Sakaï 1 — 15 MWc, Danzi — 25 MWc + 30 MWh stockage)</li>
+          <li>Production thermique (Bangui — 10 MW)</li>
+          <li>Transport haute tension (6 lignes HT, 63–110 kV)</li>
+          <li>Distribution MT/BT aux abonnés</li>
+          <li>Commercialisation &amp; gestion client</li>
+        </ul>
+      </div>
+      <div class="feat-card gold">
+        <div class="feat-card-title">🎯 Objectifs du site</div>
+        <ul>
+          <li>Vitrine institutionnelle officielle</li>
+          <li>Information des citoyens et partenaires</li>
+          <li>Publication des actualités et documents</li>
+          <li>Demande de branchement en ligne</li>
+          <li>Signalement de pannes</li>
+          <li>Tableau de bord énergétique public</li>
+          <li>Gestion de contenu par les équipes ENERCA</li>
+        </ul>
+      </div>
+      <div class="feat-card green">
+        <div class="feat-card-title">👥 Cibles utilisateurs</div>
+        <ul>
+          <li><strong>Citoyens centrafricains</strong> : abonnés, demandeurs de branchement</li>
+          <li><strong>Partenaires internationaux</strong> : bailleurs, coopérants</li>
+          <li><strong>Journalistes &amp; médias</strong></li>
+          <li><strong>Administrations publiques</strong></li>
+          <li><strong>Équipes ENERCA</strong> (back-office)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-box blue">
+      <strong>💡 Positionnement :</strong> ENERCA 2.0 est le premier site web institutionnel complet et moderne de l'ENERCA, remplaçant une présence web ancienne et obsolète par une plateforme dynamique, sécurisée, entièrement pilotée par base de données et administrable sans compétence technique.
+    </div>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 2. CONTEXTE & ENJEUX ==================== -->
+  <div class="chapter" id="s2">
+    <div class="chapter-header">
+      <div class="chapter-num">2</div>
+      <h2>Contexte &amp; enjeux</h2>
+    </div>
+
+    <h3>2.1 Contexte énergétique de la RCA</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Valeur</th><th>Source / Note</th></tr></thead>
+        <tbody>
+          <tr><td>Puissance installée totale</td><td>105,77 MW</td><td>Mix hydro + solaire + thermique</td></tr>
+          <tr><td>Hydroélectricité (Boali)</td><td>29,75 MW</td><td>28% du mix</td></tr>
+          <tr><td>Solaire photovoltaïque</td><td>42 MWc</td><td>40% du mix — Sakaï 1 + Danzi</td></tr>
+          <tr><td>Thermique diesel</td><td>34,024 MW</td><td>32% du mix — Bangui</td></tr>
+          <tr><td>Électricité vendue (2025)</td><td>166,9 GWh</td><td>+12% vs 2024</td></tr>
+          <tr><td>Taux d'accès à l'électricité</td><td>~17%</td><td>Objectif 50% d'ici 2030</td></tr>
+          <tr><td>Projet Sakaï 2</td><td>60 MW (objectif)</td><td>Partenariat Émirats arabes unis</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2.2 Enjeux du projet web</h3>
+    <ul class="feat">
+      <li><strong>Transparence institutionnelle</strong> : Publier les informations officielles de l'ENERCA (gouvernance, projets, infrastructures) de façon fiable et vérifiable.</li>
+      <li><strong>Communication d'urgence</strong> : Permettre aux citoyens de signaler des pannes et de suivre leur traitement.</li>
+      <li><strong>Attractivité pour les partenaires</strong> : Présenter les projets d'envergure (Sakaï 2, modernisation réseau) aux bailleurs et investisseurs internationaux.</li>
+      <li><strong>Autonomie éditoriale</strong> : Offrir aux équipes ENERCA un outil de gestion de contenu accessible sans dépendance à un prestataire externe.</li>
+      <li><strong>Image moderne</strong> : Refléter la montée en puissance technologique de l'ENERCA (SCADA, compteurs prépayés, solaire).</li>
+      <li><strong>Accessibilité</strong> : Site responsive, compatible mobiles, avec attributs ARIA et navigation clavier.</li>
+    </ul>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 3. ARCHITECTURE ==================== -->
+  <div class="chapter" id="s3">
+    <div class="chapter-header">
+      <div class="chapter-num">3</div>
+      <h2>Architecture générale</h2>
+    </div>
+
+    <h3>3.1 Stack technique</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Couche</th><th>Technologie</th><th>Justification</th></tr></thead>
+        <tbody>
+          <tr><td>Serveur web</td><td>Apache 2.4 + .htaccess</td><td>Mutualisé InfinityFree, hébergement accessible en RCA</td></tr>
+          <tr><td>Langage back-end</td><td>PHP 8+</td><td>Universel, maîtrisé, adapté au mutualisé</td></tr>
+          <tr><td>Base de données</td><td>MySQL 8 / InnoDB / utf8mb4</td><td>Fiabilité, transactions, contraintes FK</td></tr>
+          <tr><td>Accès BD</td><td>PDO (singleton)</td><td>Requêtes préparées, injection SQL impossible</td></tr>
+          <tr><td>HTML / CSS</td><td>HTML5, CSS3, variables CSS</td><td>Design token system, pas de framework CSS externe</td></tr>
+          <tr><td>JavaScript</td><td>Vanilla ES6+, pas de framework</td><td>Zéro dépendance NPM, déploiement simple</td></tr>
+          <tr><td>Carte interactive</td><td>Leaflet 1.9 + OpenStreetMap</td><td>Gratuit, offline-capable, léger</td></tr>
+          <tr><td>Graphiques</td><td>Chart.js 4</td><td>Librairie légère, CDN</td></tr>
+          <tr><td>Polices</td><td>Google Fonts (Space Grotesk, Inter, JetBrains Mono)</td><td>Identité typographique forte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.2 Structure des dossiers</h3>
+    <div class="file-list">
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/</span><span class="file-desc">Racine : index.php, .htaccess, robots.txt, sitemap.xml, config_local.php</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/pages/</span><span class="file-desc">22 pages publiques du site (front-end visiteurs)</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/admin/</span><span class="file-desc">24 fichiers back-office (CRUD + authentification)</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/config/</span><span class="file-desc">bootstrap.php, database.php, securite.php</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/includes/</span><span class="file-desc">header.php, footer.php (gabarits partagés)</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/assets/css/</span><span class="file-desc">style.css, admin.css, animations.css, responsive.css</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/assets/js/</span><span class="file-desc">main.js, timeline.js, map.js, dashboard.js, slider.js</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/assets/uploads/</span><span class="file-desc">Dossiers séparés par type : actualites, gouvernance, infrastructures, medias, documents, pannes, partenaires, projets, contact</span></div>
+      </div>
+      <div class="file-item">
+        <span class="file-icon">📁</span>
+        <div><span class="file-name">/database/</span><span class="file-desc">enerca.sql + 20 migrations SQL/PHP</span></div>
+      </div>
+    </div>
+
+    <h3>3.3 Flux de données</h3>
+    <div class="info-box blue">
+      <strong>Principe MVC simplifié :</strong> Chaque page PHP inclut <code>config/bootstrap.php</code> (sécurité + BD), interroge la base via <code>db()</code> (PDO singleton), puis affiche avec <code>includes/header.php</code> … HTML … <code>includes/footer.php</code>. Aucun framework MVC externe : architecture légère, compréhensible et déployable sur tout hébergement PHP.
+    </div>
+
+    <h3>3.4 Environnements</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Environnement</th><th>Hôte BD</th><th>Détection automatique</th></tr></thead>
+        <tbody>
+          <tr><td>Développement local (WAMP)</td><td>localhost / root / enerca</td><td>HTTP_HOST = localhost ou 127.0.0.1</td></tr>
+          <tr><td>Production (InfinityFree)</td><td>sql311.infinityfree.com</td><td>Tout autre HTTP_HOST</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La commutation est automatique via <code>config_local.php</code> (non versionné, jamais committé). Les variables d'environnement serveur (<code>ENERCA_DB_HOST</code>, etc.) ont la priorité si elles sont définies.</p>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 4. FONCTIONNALITÉS PUBLIQUES ==================== -->
+  <div class="chapter" id="s4">
+    <div class="chapter-header">
+      <div class="chapter-num">4</div>
+      <h2>Fonctionnalités — Site public</h2>
+    </div>
+
+    <h3>4.1 Page d'accueil (<code>index.php</code>)</h3>
+    <ul class="feat">
+      <li><strong>Hero animé</strong> : fond carte RCA avec dégradé adaptatif desktop/mobile, SVG circuit électrique animé (tracé des lignes Boali → Sakaï → Danzi), accroche institutionnelle.</li>
+      <li><strong>Chiffres clés dynamiques</strong> : section compteurs animés issus de la table <code>statistiques</code>, activée dès qu'au moins un enregistrement existe. Compteurs au défilement (IntersectionObserver).</li>
+      <li><strong>Qui sommes-nous</strong> : présentation courte + grille des 4 métiers (dynamique depuis la table <code>metiers</code>, fallback statique si vide).</li>
+      <li><strong>Infrastructures mise en avant</strong> : 3 cartes Boali / Sakaï-Danzi / Sakaï 2 avec badges de statut.</li>
+      <li><strong>Accroche historique</strong> : bloc dark "Depuis 1967" avec CTA vers la timeline.</li>
+      <li><strong>3 dernières actualités</strong> : dynamiques, publiées uniquement si <code>publie = 1</code>.</li>
+      <li><strong>CTA branchement</strong> : appel à l'action vers le formulaire de demande de raccordement.</li>
+    </ul>
+
+    <h3>4.2 L'ENERCA — Présentation institutionnelle (<code>pages/enerca.php</code>)</h3>
+    <ul class="feat">
+      <li>Contenu 100% dynamique via la table <code>contenu_site</code> (clé/valeur). Fallback statique riche si table absente.</li>
+      <li>Sections : Présentation · Repères (date création, secteur, zone) · Missions (4 cartes 01-04) · Vision · Citation institutionnelle · Valeurs (4) · Métiers techniques · Chiffres clés.</li>
+      <li>Navigation interne par ancres (sommaire sticky).</li>
+    </ul>
+
+    <h3>4.3 Histoire — Timeline interactive (<code>pages/histoire.php</code>)</h3>
+    <ul class="feat">
+      <li>Timeline verticale avec 12 événements de 1940 à 2026, chargés depuis la table <code>evenements_histoire</code>.</li>
+      <li><strong>Filtres de période</strong> : "Toute la période" / "1940–1999" / "2000–2020" / "2021–2026" avec animation de transition (opacité + translateY en cascade).</li>
+      <li><strong>Modale de détail</strong> : clic sur une carte ouvre une popup avec date, titre, description, localisation, puissance, partenaire, financement, badge "À confirmer" si applicable.</li>
+      <li>Données injectées en JSON via <code>window.ENERCA_TIMELINE</code> pour éviter la duplication PHP/JS.</li>
+    </ul>
+
+    <h3>4.4 Gouvernance (<code>pages/gouvernance.php</code>)</h3>
+    <ul class="feat">
+      <li><strong>Bande défilante verticale</strong> (ticker) listant noms et titres des membres en animation continue CSS, pausée au survol.</li>
+      <li><strong>Carousel horizontal</strong> des membres avec boutons Précédent/Suivant, responsive (4 / 2 / 1 carte selon largeur), photo ou initiales générées automatiquement, biographie tronquée.</li>
+      <li>Données issues de la table <code>gouvernance</code>. Fallback : Directeur Général par défaut.</li>
+    </ul>
+
+    <h3>4.5 Infrastructures (<code>pages/infrastructures.php</code>)</h3>
+    <p>Page la plus riche techniquement du site.</p>
+    <ul class="feat">
+      <li><strong>Bannière mix énergétique</strong> : 105,77 MW total avec barres de proportion par filière (hydro / solaire / thermique) et compteurs animés.</li>
+      <li><strong>Carte Leaflet interactive</strong> : marqueurs colorés par type d'infrastructure sur fond OpenStreetMap. Popup au clic avec photo, puissance, statut et bouton "Voir la fiche". Filtres par type (sidebar). Zoom molette activé au focus uniquement.</li>
+      <li><strong>Navigation par onglets</strong> : 7 types d'infrastructure (hydro, solaire, solaire+stockage, thermique, réseau, centre province, barrage). Sticky top.</li>
+      <li><strong>Fiches techniques</strong> : cartes avec photo principale, badge statut, puissance disponible / installée en grille 2 colonnes, nombre de groupes, localisation, compteur de photos galerie.</li>
+      <li><strong>Modal détail complet</strong> : photo principale, galerie miniatures cliquables pour changer la photo, métadonnées (puissance, GPS, date MES), détails techniques, informations barrage/retenue d'eau.</li>
+      <li><strong>Tableau réseau de transport</strong> : lignes haute tension (63–110 kV) avec tension, capacité max, année de construction, statut. Interconnexions RCA-RDC (import Mobayi / export Zongo).</li>
+      <li>Coordonnées GPS de référence intégrées en PHP (fallback si colonne BD vide).</li>
+    </ul>
+
+    <h3>4.6 Nos Métiers (<code>pages/metiers.php</code>)</h3>
+    <ul class="feat">
+      <li>4 pôles métier alternés (direction LTR / RTL) : Production · Transport · Distribution · Commercialisation.</li>
+      <li>Icônes, accroche, texte multi-paragraphe, navigation par ancres.</li>
+      <li>Contenu dynamique depuis la table <code>metiers</code>, fallback statique complet.</li>
+      <li>4 pages détail : <code>production.php</code>, <code>transport.php</code>, <code>distribution.php</code>, <code>commercialisation.php</code> — chacune avec 6 blocs d'activité + 4 profils métier + grille navigation inter-métiers + CTA recrutement.</li>
+    </ul>
+
+    <h3>4.7 Projets (<code>pages/projets.php</code>)</h3>
+    <ul class="feat">
+      <li>3 sections : Projets en service · En développement · Futurs (à l'étude).</li>
+      <li>Données dynamiques depuis la table <code>projets</code>, fallback sur données de référence documentées (Boali, Sakaï 1, Danzi, Sakaï 2, modernisation réseau).</li>
+      <li>Politique transparente : aucune information inventée, section "Futurs" vide si non documentée.</li>
+    </ul>
+
+    <h3>4.8 Partenaires (<code>pages/partenaires.php</code>)</h3>
+    <ul class="feat">
+      <li>6 partenaires référencés : Chine, Fonds saoudien, Banque mondiale, BAD, AFD, Émirats arabes unis.</li>
+      <li>Chiffres clés coopération (6 partenaires, 6 pays, +40 MW cofinancés, 55 ans d'histoire).</li>
+      <li>Cartes avec drapeau ou logo, domaine de coopération, bloc "Impact du partenariat" togglable (masqué/révélé par bouton).</li>
+      <li>CTA "Devenir partenaire" → formulaire de contact.</li>
+    </ul>
+
+    <h3>4.9 Actualités (<code>pages/actualites.php</code>)</h3>
+    <ul class="feat">
+      <li><strong>Article phare</strong> : la dernière actualité affichée en pleine largeur (grille 2 colonnes image + texte).</li>
+      <li><strong>Grille 3 colonnes</strong> des articles avec image, catégorie, date, résumé 3 lignes max.</li>
+      <li><strong>Filtres</strong> : recherche texte + sélecteur catégorie (Projets, Production, Clients, Partenariats, Événements, Institutionnel).</li>
+      <li><strong>Pagination</strong> : 9 articles par page, navigation numérotée.</li>
+      <li><strong>Vue article</strong> : page détail avec image pleine largeur, résumé en citation, contenu complet, retour liste.</li>
+      <li>6 catégories métier cohérentes avec la nomenclature ENERCA.</li>
+    </ul>
+
+    <h3>4.10 Documentation (<code>pages/documentation.php</code>)</h3>
+    <ul class="feat">
+      <li>Bibliothèque numérique avec 8 catégories : rapports annuels, tarifs, conditions d'abonnement, procédures branchement, appels d'offres, communiqués, rapports de projets, documents réglementaires.</li>
+      <li>Filtres combinés : recherche par titre + filtre catégorie.</li>
+      <li>Tableau avec titre, description, catégorie (badge), date de publication, bouton téléchargement (attribut <code>download</code>).</li>
+    </ul>
+
+    <h3>4.11 Types de branchement (<code>pages/branchement.php</code>)</h3>
+    <ul class="feat">
+      <li><strong>Barre de statistiques</strong> : total abonnés prépayés + postpayés dynamique (table <code>branchements_abonnes</code>), mois de référence.</li>
+      <li><strong>Fiches détaillées</strong> par type (prépayé, postpayé compteur, MT, BT collectif) : description, fonctionnement, avantages, conditions d'accès.</li>
+      <li><strong>Tableaux abonnés</strong> par localité intégrés dans chaque fiche (si données disponibles).</li>
+      <li>CTA double : "Nos agences &amp; contacts" + "Nous écrire".</li>
+    </ul>
+
+    <h3>4.12 Contact (<code>pages/contact.php</code>)</h3>
+    <ul class="feat">
+      <li>Formulaire sécurisé : token CSRF, validation PHP côté serveur, 6 catégories (question générale, panne, branchement, facturation, réclamation, partenariat).</li>
+      <li><strong>Upload photo optionnel</strong> : glisser-déposer ou clic, prévisualisation immédiate, validation MIME réelle (<code>finfo</code>), limite 5 Mo, formats JPEG/PNG/GIF/WebP.</li>
+      <li>Coordonnées ENERCA (adresse, téléphone, e-mail — à confirmer lors de la mise en ligne officielle).</li>
+      <li>Messages enregistrés en base (<code>messages_contact</code>), accessibles dans le back-office.</li>
+    </ul>
+
+    <h3>4.13 Tableau de bord énergétique (<code>pages/tableau-de-bord.php</code>)</h3>
+    <ul class="feat">
+      <li>3 KPI dynamiques : production hydraulique, solaire, thermique en MW (depuis <code>donnees_production</code>).</li>
+      <li><strong>Graphique à barres</strong> Chart.js : répartition par filière, animation en cascade, indicateur "données de démonstration" si <code>est_donnee_demo = 1</code>.</li>
+      <li><strong>Graphique courbes historique</strong> : 30 dernières mesures par filière.</li>
+      <li><strong>Tableau d'évolution 2021–2026</strong> : données publiées statiquement (Banque mondiale, presse spécialisée) avec code couleur par filière.</li>
+      <li>Rendu paresseux : graphiques construits seulement quand visibles (IntersectionObserver).</li>
+    </ul>
+
+    <h3>4.14 Média (<code>pages/media.php</code>)</h3>
+    <ul class="feat">
+      <li><strong>Albums photos</strong> : navigation par onglets (Boali, Sakaï 1, Danzi, Sakaï 2, Bangui, Équipes ENERCA), grille masonry responsive 3/2/1 colonnes.</li>
+      <li><strong>Lightbox</strong> : visionneuse plein écran avec navigation précédent/suivant, légende, fermeture Échap.</li>
+      <li><strong>Vidéos</strong> : support YouTube, Vimeo et fichiers locaux. Miniatures auto depuis l'API YouTube. Lecteur plein écran avec iframe embed.</li>
+      <li><strong>Interviews</strong> : photo + identité + fonction + contexte + résumé + échange Q/R développable (toggle accessible).</li>
+      <li>Navigation par onglets sticky Nos albums / Vidéos / Interviews.</li>
+    </ul>
+
+    <h3>4.15 Pages complémentaires</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Page</th><th>Contenu</th></tr></thead>
+        <tbody>
+          <tr><td><code>activites.php</code></td><td>Activités de l'ENERCA</td></tr>
+          <tr><td><code>mentions-legales.php</code></td><td>Éditeur, hébergeur, directeur de publication — à compléter</td></tr>
+          <tr><td><code>confidentialite.php</code></td><td>Politique de confidentialité — à compléter</td></tr>
+          <tr><td><code>403.php</code></td><td>Page d'erreur accès refusé</td></tr>
+          <tr><td><code>404.php</code></td><td>Page d'erreur non trouvé</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.16 Navigation globale</h3>
+    <ul class="feat">
+      <li><strong>En-tête sticky</strong> : logo cliquable, navigation principale avec <strong>sous-menus dropdown</strong> (L'ENERCA → Présentation, Métiers, Gouvernance, Histoire, Infrastructures, Projets ; Informations → Actualités, Médias, Tableau de bord, Documentation, Demande de branchement), bouton menu mobile hamburger.</li>
+      <li><strong>Pied de page</strong> : logo blanc, présentation, réseaux sociaux (Facebook actif, X/LinkedIn/YouTube à compléter), 2 colonnes liens L'ENERCA / Ressources, mentions légales, copyright dynamique.</li>
+      <li><strong>Skip link</strong> "Aller au contenu principal" pour l'accessibilité clavier.</li>
+      <li>Balises Open Graph pour le partage sur réseaux sociaux.</li>
+      <li>Balise <code>canonical</code> et <code>robots.txt</code> configurés.</li>
+      <li><code>sitemap.xml</code> inclus pour le référencement.</li>
+    </ul>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 5. BACK-OFFICE ADMIN ==================== -->
+  <div class="chapter" id="s5">
+    <div class="chapter-header">
+      <div class="chapter-num">5</div>
+      <h2>Fonctionnalités — Back-office administration</h2>
+    </div>
+
+    <div class="info-box gold">
+      <strong>Accès :</strong> <code>/admin/auth.php</code> — URL non référencée, protégée par session, bloquée par le <code>.htaccess</code> (règle <code>RewriteRule ^admin/</code>). Réservé aux équipes ENERCA disposant d'un compte back-office.
+    </div>
+
+    <h3>5.1 Système d'authentification</h3>
+    <ul class="feat">
+      <li>Connexion par e-mail + mot de passe (bcrypt <code>password_hash()</code>).</li>
+      <li><strong>Verrouillage compte</strong> : après 5 tentatives échouées, compte verrouillé 15 minutes.</li>
+      <li><strong>Expiration de session</strong> : déconnexion automatique après 30 minutes d'inactivité.</li>
+      <li><strong>Régénération d'ID de session</strong> : à chaque connexion réussie (<code>session_regenerate_id(true)</code>).</li>
+      <li>Journalisation des connexions réussies et échouées dans <code>historique_actions</code>.</li>
+    </ul>
+
+    <h3>5.2 Système de rôles</h3>
+    <div class="role-grid">
+      <div class="role-card role-super">
+        <div class="role-card-title">👑 Super Administrateur</div>
+        <ul>
+          <li>Accès complet à tout le back-office</li>
+          <li>Créer / modifier / supprimer tous les comptes</li>
+          <li>Accès à l'historique des actions</li>
+          <li>Purge manuelle de l'historique</li>
+          <li>Seul à pouvoir attribuer le rôle super_admin</li>
+        </ul>
+      </div>
+      <div class="role-card role-admin">
+        <div class="role-card-title">🛡️ Administrateur</div>
+        <ul>
+          <li>Tout le contenu éditorial (CRUD complet)</li>
+          <li>Créer des comptes Admin ou Rédacteur</li>
+          <li>Modifier son propre profil uniquement</li>
+          <li>Pas de suppression de compte</li>
+          <li>Pas d'accès à l'historique</li>
+        </ul>
+      </div>
+      <div class="role-card role-redacteur">
+        <div class="role-card-title">✏️ Rédacteur</div>
+        <ul>
+          <li>Tout le contenu éditorial (CRUD)</li>
+          <li>Messages de contact (lecture + réponse)</li>
+          <li>Pas de suppression ni changement de statut message</li>
+          <li>Pas d'accès gestion des comptes</li>
+          <li>Pas d'accès à l'historique</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>5.3 Tableau de bord admin (<code>admin/dashboard.php</code>)</h3>
+    <ul class="feat">
+      <li><strong>Bannière de bienvenue</strong> : prénom de l'administrateur, date et heure actuelles, jour de la semaine.</li>
+      <li><strong>7 KPI</strong> : Infrastructures, Projets, Actualités, Documents, Médias, Partenaires, Messages non lus — chacun cliquable vers la section correspondante.</li>
+      <li><strong>5 derniers messages</strong> de contact avec indicateur visuel non-lu (dot doré), initiale avatar, catégorie, sujet tronqué, heure.</li>
+      <li><strong>4 dernières actualités</strong> avec date de création.</li>
+      <li><strong>Activité récente</strong> (super_admin uniquement) : 8 dernières actions avec code couleur (vert=création, orange=modification, rouge=suppression, bleu=connexion).</li>
+      <li><strong>8 raccourcis rapides</strong> : Nouvelle actualité, Ajouter média, Documents, Messages, Infrastructures, Projets, Gouvernance, Chiffres clés.</li>
+    </ul>
+
+    <h3>5.4 Gestion du contenu éditorial</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Module admin</th><th>Fichier</th><th>Fonctionnalités clés</th></tr></thead>
+        <tbody>
+          <tr><td>Actualités</td><td><code>actualites.php</code></td><td>CRUD complet · Upload image (JPG/PNG/WebP 5 Mo) · Slug auto · Statut publiée/brouillon · Date publication auto</td></tr>
+          <tr><td>Infrastructures</td><td><code>infrastructures.php</code></td><td>CRUD · Photo principale + galerie multiple · Types hybrides · Puissance installée/disponible/groupes · Détails techniques · Détails barrage · Coordonnées GPS</td></tr>
+          <tr><td>Histoire</td><td><code>histoire.php</code></td><td>CRUD événements timeline · Date libre + année tri · Badge "à confirmer" · Ordre personnalisé</td></tr>
+          <tr><td>Gouvernance</td><td><code>gouvernance.php</code></td><td>CRUD membres · Photo upload · Biographie · Titre · Ordre carousel</td></tr>
+          <tr><td>Projets</td><td><code>projets.php</code></td><td>CRUD · Catégorie (service/dev/futur) · Liaison infrastructure + partenaire · Puissance objectif · Dates</td></tr>
+          <tr><td>Partenaires</td><td><code>partenaires.php</code></td><td>CRUD · Logo upload · Pays · Domaine coopération · Description impact · Lien site web</td></tr>
+          <tr><td>Médias</td><td><code>medias.php</code></td><td>Upload photos/vidéos/interviews · Albums · Légendes · Miniatures · Échange Q/R</td></tr>
+          <tr><td>Documents</td><td><code>documents.php</code></td><td>Upload PDF · 8 catégories · Compteur de téléchargements · Date publication</td></tr>
+          <tr><td>Branchements</td><td><code>branchements.php</code></td><td>Types de branchement · Statistiques abonnés par localité · Contenu de la page</td></tr>
+          <tr><td>Chiffres clés</td><td><code>statistiques.php</code></td><td>CRUD · Libellé/valeur/unité/icône emoji · Ordre · Actif/inactif</td></tr>
+          <tr><td>Contenu L'ENERCA</td><td><code>contenu_enerca.php</code></td><td>Édition textes dynamiques page enerca.php (clé/valeur)</td></tr>
+          <tr><td>Contenu Métiers</td><td><code>contenu_metiers.php</code></td><td>Édition textes pages production/transport/distribution/commercialisation</td></tr>
+          <tr><td>Nos Métiers</td><td><code>metiers.php</code></td><td>CRUD pôles métier · Icône · Accroche · Texte · Ordre</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.5 Gestion des messages de contact (<code>admin/messages.php</code>)</h3>
+    <ul class="feat">
+      <li>Filtres multiples : Tous / Non traités / Traités + 6 catégories.</li>
+      <li>Compteurs dynamiques par filtre.</li>
+      <li>Actions : marquer traité / non traité, répondre par e-mail (mailto), supprimer.</li>
+      <li>Affichage photo jointe avec lightbox plein écran.</li>
+      <li>Pagination 20 messages par page.</li>
+      <li>Rédacteur : lecture + réponse email uniquement (pas de suppression).</li>
+    </ul>
+
+    <h3>5.6 Gestion des clients (<code>admin/clients.php</code>)</h3>
+    <ul class="feat">
+      <li>CRUD complet : création avec numéro client automatique <code>CLI-AAAA-XXXXX</code>.</li>
+      <li>Champs : prénom, nom, e-mail, téléphone, quartier, ville, adresse, solde FCFA.</li>
+      <li>Suivi facturation : nombre total de factures, factures impayées / en retard par client.</li>
+      <li>Actions rapides : activer/désactiver le compte (toggle), réinitialiser mot de passe (génère un code temporaire affiché une seule fois), supprimer.</li>
+      <li>Statistiques : total clients, actifs, inactifs, factures impayées/en retard.</li>
+      <li>Recherche par nom, numéro client, e-mail, téléphone.</li>
+    </ul>
+
+    <h3>5.7 Signalements de panne (<code>admin/signalements.php</code>)</h3>
+    <ul class="feat">
+      <li>Gestion des tickets de panne (<code>tickets_panne</code>) avec filtres par statut : En attente / En cours / Résolus.</li>
+      <li>Détail d'un ticket : numéro, type de panne, quartier, description, photo jointe, lien client.</li>
+      <li>Changement de statut rapide depuis le panneau de détail.</li>
+      <li>Compteurs par statut en temps réel.</li>
+      <li>Recherche par numéro de ticket, quartier ou description.</li>
+    </ul>
+
+    <h3>5.8 Historique des actions (<code>admin/historique.php</code>)</h3>
+    <ul class="feat">
+      <li>Réservé au super_admin uniquement.</li>
+      <li>Affiche les <strong>10 dernières actions</strong> en grille avec utilisateur, rôle, horodatage.</li>
+      <li>Historique complet filtrable par utilisateur et par type d'action, paginé (25/page).</li>
+      <li><strong>Barre de quota</strong> : seuil configuré à 100 entrées. Purge automatique déclenchée au dépassement (conserve les 100 plus récentes). Purge manuelle disponible (conserve les 20 plus récentes).</li>
+      <li>Plus de 35 types d'actions journalisées (voir table <code>historique_actions</code>).</li>
+    </ul>
+
+    <h3>5.9 Gestion des utilisateurs (<code>admin/utilisateurs.php</code>)</h3>
+    <ul class="feat">
+      <li>CRUD selon les permissions de rôle (cf. §5.2).</li>
+      <li>Validation : e-mail unique, mot de passe ≥ 10 caractères, confirmation de mot de passe avec retour visuel instantané (JS).</li>
+      <li>Récapitulatif des permissions affiché en bas de page.</li>
+    </ul>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 6. BASE DE DONNÉES ==================== -->
+  <div class="chapter" id="s6">
+    <div class="chapter-header">
+      <div class="chapter-num">6</div>
+      <h2>Base de données</h2>
+    </div>
+
+    <p>Moteur InnoDB, encodage utf8mb4_unicode_ci, contraintes de clés étrangères actives.</p>
+
+    <h3>6.1 Tables principales</h3>
+    <div class="db-grid">
+      <div class="db-table">
+        <div class="db-table-head">👤 users</div>
+        <div class="db-table-body">
+          <span>id, nom, email (unique)</span>
+          <span>mot_de_passe (bcrypt)</span>
+          <span>role : super_admin/admin/redacteur</span>
+          <span>actif, tentatives_echouees</span>
+          <span>verrouille_jusqua, derniere_connexion</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">👥 clients</div>
+        <div class="db-table-body">
+          <span>id, numero_client (unique)</span>
+          <span>nom, prenom, email, telephone</span>
+          <span>quartier, ville, adresse</span>
+          <span>solde FCFA, actif</span>
+          <span>verrouillage, mot_de_passe (bcrypt)</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🏗️ infrastructures</div>
+        <div class="db-table-body">
+          <span>id, nom, slug (unique)</span>
+          <span>type : hydro/solaire/solaire_stockage/thermique/réseau</span>
+          <span>puissance_mw, puissance_libelle</span>
+          <span>latitude, longitude, localisation</span>
+          <span>statut, date_mise_en_service</span>
+          <span>photo_principale</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🌊 centrales</div>
+        <div class="db-table-body">
+          <span>id, infrastructure_id (FK)</span>
+          <span>nom, type_production</span>
+          <span>puissance_mw, annee_mise_en_service</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🤝 partenaires</div>
+        <div class="db-table-body">
+          <span>id, nom, pays, logo</span>
+          <span>domaine_cooperation, description</span>
+          <span>site_web, created_at</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">📁 projets</div>
+        <div class="db-table-body">
+          <span>id, nom, slug (unique)</span>
+          <span>categorie : service/dev/futur</span>
+          <span>infrastructure_id, partenaire_id (FK)</span>
+          <span>puissance_objectif, date_debut/fin</span>
+          <span>statut_libelle, photo_principale</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🕰️ evenements_histoire</div>
+        <div class="db-table-body">
+          <span>id, date_evenement (texte libre)</span>
+          <span>annee_tri (int, tri chronologique)</span>
+          <span>titre, description, localisation</span>
+          <span>puissance, partenaire, financement</span>
+          <span>photo_principale, a_confirmer, ordre</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">📰 actualites</div>
+        <div class="db-table-body">
+          <span>id, titre, slug (unique)</span>
+          <span>categorie (6 valeurs ENUM)</span>
+          <span>resume, contenu (LONGTEXT)</span>
+          <span>image_principale, auteur_id (FK)</span>
+          <span>publie, date_publication</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">📄 documents</div>
+        <div class="db-table-body">
+          <span>id, titre, categorie (8 valeurs)</span>
+          <span>fichier, taille_ko</span>
+          <span>description, date_publication</span>
+          <span>telechargements (compteur)</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🎞️ medias</div>
+        <div class="db-table-body">
+          <span>id, type : photo/video</span>
+          <span>album, titre, fichier</span>
+          <span>miniature, legende</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🧾 factures</div>
+        <div class="db-table-body">
+          <span>id, client_id (FK), numero_facture</span>
+          <span>periode (YYYY-MM), montant</span>
+          <span>statut : payee/impayee/en_retard</span>
+          <span>date_emission, date_echeance, fichier_pdf</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">💳 paiements</div>
+        <div class="db-table-body">
+          <span>id, client_id, facture_id (FK)</span>
+          <span>montant, moyen_paiement</span>
+          <span>reference_transaction</span>
+          <span>statut : en_attente/valide/echoue</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">📊 consommations</div>
+        <div class="db-table-body">
+          <span>id, client_id (FK)</span>
+          <span>periode, consommation_kwh</span>
+          <span>releve_precedent, releve_actuel</span>
+          <span>UNIQUE(client_id, periode)</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🔧 tickets_panne</div>
+        <div class="db-table-body">
+          <span>id, numero_ticket (unique)</span>
+          <span>client_id (FK, nullable)</span>
+          <span>nom_declarant, quartier</span>
+          <span>type_panne (7 valeurs ENUM)</span>
+          <span>statut : recu/programmee/envoye/resolu</span>
+          <span>description, photo</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">📈 donnees_production</div>
+        <div class="db-table-body">
+          <span>id, date_mesure (UNIQUE)</span>
+          <span>production_hydraulique_mw</span>
+          <span>production_solaire_mw</span>
+          <span>production_thermique_mw</span>
+          <span>puissance_disponible_mw</span>
+          <span>est_donnee_demo (0=officielle, 1=démo)</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">✉️ messages_contact</div>
+        <div class="db-table-body">
+          <span>id, nom, email, telephone</span>
+          <span>categorie (6 valeurs ENUM)</span>
+          <span>sujet, message, photo</span>
+          <span>traite (0/1), created_at</span>
+        </div>
+      </div>
+      <div class="db-table">
+        <div class="db-table-head">🔔 notifications</div>
+        <div class="db-table-body">
+          <span>id, client_id / user_id (FK)</span>
+          <span>titre, message</span>
+          <span>lu (0/1), created_at</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>6.2 Tables de support</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Table</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td><code>statistiques</code></td><td>Chiffres clés dynamiques de la page d'accueil</td></tr>
+          <tr><td><code>metiers</code></td><td>Pôles métier (production, transport, distribution, commercialisation)</td></tr>
+          <tr><td><code>gouvernance</code></td><td>Membres de la direction avec photo et biographie</td></tr>
+          <tr><td><code>contenu_site</code></td><td>Textes dynamiques clé/valeur pour pages enerca.php + métiers</td></tr>
+          <tr><td><code>branchements_types</code></td><td>Définition des types de branchement avec fonctionnement et avantages</td></tr>
+          <tr><td><code>branchements_abonnes</code></td><td>Statistiques abonnés par type et localité</td></tr>
+          <tr><td><code>branchements_page</code></td><td>Textes de la page branchement (titre, intro, contact)</td></tr>
+          <tr><td><code>infrastructure_photos</code></td><td>Galerie de photos par infrastructure (migration)</td></tr>
+          <tr><td><code>infra_transport</code></td><td>Lignes HT et interconnexions RCA-RDC</td></tr>
+          <tr><td><code>historique_actions</code></td><td>Journal des actions back-office (max 100, purge auto)</td></tr>
+          <tr><td><code>rate_limit</code></td><td>Anti-brute-force par IP et action (créée auto au 1er appel)</td></tr>
+          <tr><td><code>projets_partenaires</code></td><td>Table de liaison N-N projets ↔ partenaires</td></tr>
+          <tr><td><code>tickets_panne_historique</code></td><td>Traçabilité des changements de statut de ticket</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.3 Fichiers de migration</h3>
+    <p>21 fichiers SQL/PHP dans <code>/database/</code> permettent d'ajouter progressivement des tables ou colonnes sans reconstruire la base :</p>
+    <ul class="feat">
+      <li><code>migration_branchements_types.sql</code> : types de branchement et abonnés</li>
+      <li><code>migration_centre_province.sql</code> : centres de province comme type d'infrastructure</li>
+      <li><code>migration_complete_production.sql</code> : colonnes puissance installée/disponible/groupes</li>
+      <li><code>migration_gouvernance.sql</code> : table gouvernance avec ordre carousel</li>
+      <li><code>migration_historique_actions.sql</code> : journal back-office</li>
+      <li><code>migration_infrastructure_photos.sql</code> : galerie multi-photos par infrastructure</li>
+      <li><code>migration_infra_technique.sql</code> : détails techniques et barrage</li>
+      <li><code>migration_infra_types.sql</code> : types supplémentaires pour infrastructures hybrides</li>
+      <li><code>migration_interviews.sql</code> : type "interview" pour la médiathèque</li>
+      <li><code>migration_medias.sql</code> : champ contexte/résumé/échange pour interviews</li>
+      <li><code>migration_messages_contact_photo.sql</code> : colonne photo pour les messages</li>
+      <li><code>migration_nouvelles_fonctionnalites.sql</code> : statistiques, gouvernance, contenu_site, métiers</li>
+      <li><code>migration_partenaires.sql</code> : colonne description_impact et drapeau</li>
+      <li><code>migration_supprimer_espace_client.sql</code> : suppression de la section espace client</li>
+      <li><code>migration_type_barrage.sql</code> : type barrage et détails barrage</li>
+    </ul>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 7. SÉCURITÉ ==================== -->
+  <div class="chapter" id="s7">
+    <div class="chapter-header">
+      <div class="chapter-num">7</div>
+      <h2>Sécurité</h2>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-card-title">🔐 Authentification</div>
+        <ul>
+          <li>Mots de passe bcrypt (<code>PASSWORD_DEFAULT</code>)</li>
+          <li>Session sécurisée (httponly, SameSite=Lax, secure si HTTPS)</li>
+          <li>Régénération d'ID à chaque connexion</li>
+          <li>Verrouillage après 5 tentatives (15 min)</li>
+          <li>Expiration inactivité 30 min</li>
+        </ul>
+      </div>
+      <div class="feat-card gold">
+        <div class="feat-card-title">🛡️ Protection CSRF</div>
+        <ul>
+          <li>Token CSRF sur tous les formulaires POST</li>
+          <li><code>csrf_token()</code>, <code>csrf_field()</code>, <code>csrf_verify()</code></li>
+          <li>Comparaison timing-safe (<code>hash_equals()</code>)</li>
+          <li>Token régénéré à chaque session</li>
+        </ul>
+      </div>
+      <div class="feat-card green">
+        <div class="feat-card-title">🚫 Injections SQL</div>
+        <ul>
+          <li>100% requêtes préparées PDO</li>
+          <li><code>PDO::ATTR_EMULATE_PREPARES = false</code></li>
+          <li>Paramètres typés, jamais interpolés</li>
+        </ul>
+      </div>
+      <div class="feat-card red">
+        <div class="feat-card-title">🧹 Protection XSS</div>
+        <ul>
+          <li>Fonction globale <code>e()</code> = <code>htmlspecialchars(ENT_QUOTES)</code></li>
+          <li>Utilisée sur TOUTES les sorties HTML</li>
+          <li>En-têtes HTTP : X-Content-Type-Options, X-Frame-Options, X-XSS-Protection</li>
+        </ul>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-title">📁 Upload sécurisé</div>
+        <ul>
+          <li>Validation MIME réelle via <code>finfo</code> et <code>getimagesize()</code></li>
+          <li>Vérification IMAGETYPE (pas seulement l'extension)</li>
+          <li>Noms de fichiers aléatoires (hex 16 octets)</li>
+          <li>Dossiers uploads hors web public (idéalement)</li>
+        </ul>
+      </div>
+      <div class="feat-card gold">
+        <div class="feat-card-title">⏱️ Rate Limiting</div>
+        <ul>
+          <li>Table <code>rate_limit</code> par IP + action</li>
+          <li>Max 10 tentatives / 10 minutes (configurable)</li>
+          <li>Nettoyage automatique des anciennes entrées</li>
+          <li>Journalisation des IPs bloquées</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>7.1 En-têtes HTTP de sécurité</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>En-tête</th><th>Valeur</th><th>Protection</th></tr></thead>
+        <tbody>
+          <tr><td><code>X-Content-Type-Options</code></td><td>nosniff</td><td>Sniffing MIME</td></tr>
+          <tr><td><code>X-Frame-Options</code></td><td>SAMEORIGIN</td><td>Clickjacking</td></tr>
+          <tr><td><code>Referrer-Policy</code></td><td>strict-origin-when-cross-origin</td><td>Fuite d'URL</td></tr>
+          <tr><td><code>X-XSS-Protection</code></td><td>1; mode=block</td><td>XSS réfléchi</td></tr>
+          <tr><td><code>Permissions-Policy</code></td><td>camera=(), microphone=(), geolocation=()</td><td>API sensibles</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ces en-têtes sont posés dans <code>config/bootstrap.php</code> ET dans le <code>.htaccess</code> (double protection pour les serveurs sans <code>mod_headers</code>).</p>
+
+    <h3>7.2 Protection du fichier de configuration</h3>
+    <ul class="feat">
+      <li><code>config_local.php</code> est ajouté au <code>.gitignore</code> (jamais versionné).</li>
+      <li>Le <code>.htaccess</code> bloque l'accès direct à ce fichier via <code>RewriteRule config_local\.php</code>.</li>
+      <li>Fallback sur variables d'environnement serveur (<code>ENERCA_DB_HOST</code> etc.) si définies.</li>
+    </ul>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 8. ASSETS FRONT-END ==================== -->
+  <div class="chapter" id="s8">
+    <div class="chapter-header">
+      <div class="chapter-num">8</div>
+      <h2>Assets front-end</h2>
+    </div>
+
+    <h3>8.1 Design System CSS</h3>
+    <p>Le fichier <code>assets/css/style.css</code> implémente un <strong>système de tokens CSS</strong> complet :</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Catégorie</th><th>Valeurs clés</th></tr></thead>
+        <tbody>
+          <tr><td>Couleurs institutionnelles</td><td><code>--blue-900: #001a4d</code> (bleu logo) · <code>--gold-500: #F5A623</code> (jaune éclair logo) · <code>--red-500: #E8001C</code> (rouge logo)</td></tr>
+          <tr><td>Typographie</td><td>Space Grotesk (titres) · Inter (corps) · JetBrains Mono (données/chiffres)</td></tr>
+          <tr><td>Échelle fluide</td><td><code>clamp()</code> pour tous les niveaux de titre (--step-0 à --step-4) — adaptatifs sans media queries</td></tr>
+          <tr><td>Radii</td><td>--radius-sm: 6px · --radius-md: 12px · --radius-lg: 20px</td></tr>
+          <tr><td>Ombres</td><td>3 niveaux : sm, md, lg</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.2 JavaScript — détail par fichier</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fichier</th><th>Responsabilité</th><th>Techniques utilisées</th></tr></thead>
+        <tbody>
+          <tr><td><code>main.js</code></td><td>Comportements globaux sité</td><td>Scroll compression header · Menu mobile · Dropdowns clavier · Marque lien actif · Scroll-reveal staggeré · Compteurs animés (easeOutQuart) · Ripple boutons · Focus form-groups</td></tr>
+          <tr><td><code>timeline.js</code></td><td>Histoire — timeline interactive</td><td>Modale avec données JSON PHP injectées · Filtres par période avec animation cascade · Fermeture Échap/clic backdrop</td></tr>
+          <tr><td><code>map.js</code></td><td>Infrastructures — carte Leaflet</td><td>Markers colorés par type · Popup avec photo et bouton · Filtres par type · Modal détail complet · Galerie miniatures · Changement photo principal · Accessibilité clavier</td></tr>
+          <tr><td><code>dashboard.js</code></td><td>Tableau de bord énergétique</td><td>Chart.js barres (animation cascade) + courbes historique · IntersectionObserver lazy render · Indicateur données de démo</td></tr>
+          <tr><td><code>slider.js</code></td><td>Carousel (réservé)</td><td>Slider générique réutilisable</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8.3 CSS admin (<code>admin.css</code>)</h3>
+    <ul class="feat">
+      <li>Layout 2 colonnes : sidebar fixe 260px + zone principale scrollable.</li>
+      <li>Sidebar bleue marine avec navigation à icônes, badge "Administration".</li>
+      <li>Topbar avec titre de page + chip utilisateur (avatar, nom, rôle coloré).</li>
+      <li>Composants réutilisables : <code>.admin-panel</code>, <code>.stat-row</code>, <code>.data-table</code>, <code>.action-icons</code>, <code>.form-row</code>.</li>
+    </ul>
+
+    <h3>8.4 Images</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fichier</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td><code>logo-enerca.svg</code></td><td>Logo couleurs dans le header public</td></tr>
+          <tr><td><code>logo-enerca-white.svg</code></td><td>Logo blanc dans le footer et sidebar admin</td></tr>
+          <tr><td><code>favicon.svg</code></td><td>Favicon SVG (compatible navigateurs modernes)</td></tr>
+          <tr><td><code>carte-rca.png</code></td><td>Carte de la République centrafricaine (fond hero animé)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 9. RÔLE DE CHAQUE FICHIER ==================== -->
+  <div class="chapter" id="s9">
+    <div class="chapter-header">
+      <div class="chapter-num">9</div>
+      <h2>Rôle de chaque fichier</h2>
+    </div>
+
+    <h3>9.1 Fichiers racine</h3>
+    <div class="file-list">
+      <div class="file-item"><span class="file-icon">🏠</span><div><span class="file-name">index.php</span><span class="file-desc">Page d'accueil. Charge statistiques, dernières actualités, métiers depuis la BD. Hero animé, sections dynamiques, CTA branchement.</span></div></div>
+      <div class="file-item"><span class="file-icon">⚙️</span><div><span class="file-name">config_local.php</span><span class="file-desc">Credentials BD (local + prod). NON VERSIONNÉ. Auto-détection de l'environnement selon HTTP_HOST.</span></div></div>
+      <div class="file-item"><span class="file-icon">🤖</span><div><span class="file-name">robots.txt</span><span class="file-desc">Directives robots : bloque /admin/, /config/, /database/. Autorise le reste.</span></div></div>
+      <div class="file-item"><span class="file-icon">🗺️</span><div><span class="file-name">sitemap.xml</span><span class="file-desc">Plan du site pour les moteurs de recherche. Toutes les pages publiques référencées.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔒</span><div><span class="file-name">.htaccess</span><span class="file-desc">Réécriture d'URL, protection config_local.php, redirection HTTPS, en-têtes sécurité.</span></div></div>
+      <div class="file-item"><span class="file-icon">🐛</span><div><span class="file-name">debug_infra.php</span><span class="file-desc">Script de débogage infrastructure. À supprimer avant mise en production.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔧</span><div><span class="file-name">setup_admin.php</span><span class="file-desc">Script d'installation initial (création du premier super_admin). À supprimer après usage.</span></div></div>
+    </div>
+
+    <h3>9.2 Dossier <code>/config/</code></h3>
+    <div class="file-list">
+      <div class="file-item"><span class="file-icon">🚀</span><div><span class="file-name">bootstrap.php</span><span class="file-desc">Point d'entrée universel. Charge config_local.php → database.php → securite.php. Détecte BASE_URL, démarre la session sécurisée, vérifie l'expiration admin, pose les en-têtes HTTP de sécurité, gère les exceptions non interceptées.</span></div></div>
+      <div class="file-item"><span class="file-icon">🗄️</span><div><span class="file-name">database.php</span><span class="file-desc">Connexion PDO singleton via fonction db(). Résout les credentials (var env > config_local.php). Options : ERRMODE_EXCEPTION, FETCH_ASSOC, EMULATE_PREPARES=false, charset utf8mb4.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔐</span><div><span class="file-name">securite.php</span><span class="file-desc">Bibliothèque de sécurité complète : session sécurisée, expiration inactivité, CSRF (token/field/verify), rate-limiting par IP, validation upload image (finfo + getimagesize), verrouillage compte, utilitaires (e(), journaliser(), enerca_tronquer()).</span></div></div>
+    </div>
+
+    <h3>9.3 Dossier <code>/includes/</code></h3>
+    <div class="file-list">
+      <div class="file-item"><span class="file-icon">🔝</span><div><span class="file-name">header.php</span><span class="file-desc">En-tête HTML commun à toutes les pages publiques. Meta SEO, Open Graph, favicon, CSS, polices Google, inline CSS hero responsive, navigation principale avec sous-menus dropdown, skip link accessibilité.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔚</span><div><span class="file-name">footer.php</span><span class="file-desc">Pied de page HTML commun. Logo blanc, description, réseaux sociaux, 2 colonnes liens, copyright dynamique, fermeture des balises HTML. Charge main.js + scripts additionnels ($extraScripts).</span></div></div>
+    </div>
+
+    <h3>9.4 Dossier <code>/admin/</code></h3>
+    <div class="file-list">
+      <div class="file-item"><span class="file-icon">🔑</span><div><span class="file-name">auth.php</span><span class="file-desc">Page de connexion back-office. Validation email/MDP, verrouillage, journalisation, régénération session, redirection si déjà connecté.</span></div></div>
+      <div class="file-item"><span class="file-icon">🚪</span><div><span class="file-name">deconnexion.php</span><span class="file-desc">Destruction de la session, journalisation de la déconnexion, redirection vers auth.php.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔏</span><div><span class="file-name">inc_auth_admin.php</span><span class="file-desc">Garde d'authentification. Vérifie $_SESSION['admin_id'], charge les données de l'admin connecté ($adminCourant), redirige vers auth.php si non authentifié.</span></div></div>
+      <div class="file-item"><span class="file-icon">📐</span><div><span class="file-name">inc_layout_top.php</span><span class="file-desc">Gabarit HTML haut de page admin. Construis dynamiquement le menu de la sidebar selon le rôle. HTML, CSS, polices. Sidebar + topbar.</span></div></div>
+      <div class="file-item"><span class="file-icon">📐</span><div><span class="file-name">inc_layout_bottom.php</span><span class="file-desc">Fermeture des balises HTML admin. Scripts éventuels.</span></div></div>
+      <div class="file-item"><span class="file-icon">📊</span><div><span class="file-name">dashboard.php</span><span class="file-desc">Tableau de bord principal. KPIs, messages récents, actualités récentes, activité récente (super_admin), accès rapides.</span></div></div>
+      <div class="file-item"><span class="file-icon">📰</span><div><span class="file-name">actualites.php</span><span class="file-desc">CRUD actualités. Upload image avec validation MIME, génération slug unique, gestion publiée/brouillon, date publication automatique.</span></div></div>
+      <div class="file-item"><span class="file-icon">🏗️</span><div><span class="file-name">infrastructures.php</span><span class="file-desc">CRUD infrastructures. Photo principale + galerie multi-photos. Types hybrides. Puissance installée/disponible/groupes. Détails techniques et barrage.</span></div></div>
+      <div class="file-item"><span class="file-icon">🕰️</span><div><span class="file-name">histoire.php</span><span class="file-desc">CRUD événements de la timeline historique. Gestion de l'ordre et du badge "à confirmer".</span></div></div>
+      <div class="file-item"><span class="file-icon">🏛️</span><div><span class="file-name">gouvernance.php</span><span class="file-desc">CRUD membres de la gouvernance. Upload photo avec fallback initiales. Ordre du carousel.</span></div></div>
+      <div class="file-item"><span class="file-icon">📁</span><div><span class="file-name">projets.php</span><span class="file-desc">CRUD projets énergétiques. 3 catégories, liaison infrastructure/partenaire, puissance objectif.</span></div></div>
+      <div class="file-item"><span class="file-icon">🤝</span><div><span class="file-name">partenaires.php</span><span class="file-desc">CRUD partenaires internationaux. Logo upload, description impact, lien site officiel.</span></div></div>
+      <div class="file-item"><span class="file-icon">🎞️</span><div><span class="file-name">medias.php</span><span class="file-desc">CRUD médiathèque. Gestion photos, vidéos, interviews par album. Légendes, miniatures.</span></div></div>
+      <div class="file-item"><span class="file-icon">📄</span><div><span class="file-name">documents.php</span><span class="file-desc">CRUD bibliothèque numérique. Upload PDF, 8 catégories, compteur de téléchargements.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔌</span><div><span class="file-name">branchements.php</span><span class="file-desc">Gestion types de branchement, statistiques abonnés par localité, paramètres texte de la page.</span></div></div>
+      <div class="file-item"><span class="file-icon">📈</span><div><span class="file-name">statistiques.php</span><span class="file-desc">CRUD chiffres clés de la page d'accueil. Libellé, valeur, unité, icône emoji, ordre, visibilité.</span></div></div>
+      <div class="file-item"><span class="file-icon">✏️</span><div><span class="file-name">contenu_enerca.php</span><span class="file-desc">Éditeur de textes dynamiques pour la page "L'ENERCA" (presentation, vision, valeurs, chiffres).</span></div></div>
+      <div class="file-item"><span class="file-icon">📝</span><div><span class="file-name">contenu_metiers.php</span><span class="file-desc">Éditeur de textes pour les 4 pages détail métier (production, transport, distribution, commercialisation).</span></div></div>
+      <div class="file-item"><span class="file-icon">⚙️</span><div><span class="file-name">metiers.php</span><span class="file-desc">CRUD pôles métier. Icône, accroche, texte complet, ordre d'affichage.</span></div></div>
+      <div class="file-item"><span class="file-icon">✉️</span><div><span class="file-name">messages.php</span><span class="file-desc">Gestion messages de contact. Filtres, marquage traité/non traité, réponse email, lightbox photo, suppression. Accès différencié rédacteur/admin.</span></div></div>
+      <div class="file-item"><span class="file-icon">👥</span><div><span class="file-name">clients.php</span><span class="file-desc">CRUD clients/abonnés. Numéro auto, toggle actif, reset MDP, suivi factures/impayées.</span></div></div>
+      <div class="file-item"><span class="file-icon">🔧</span><div><span class="file-name">signalements.php</span><span class="file-desc">Gestion tickets de panne. Filtres par statut, détail complet, changement statut, photo.</span></div></div>
+      <div class="file-item"><span class="file-icon">🕵️</span><div><span class="file-name">historique.php</span><span class="file-desc">Journal complet des actions back-office (super_admin). Purge auto (seuil 100) et manuelle. Filtres par utilisateur et action. Pagination.</span></div></div>
+      <div class="file-item"><span class="file-icon">👤</span><div><span class="file-name">utilisateurs.php</span><span class="file-desc">CRUD comptes back-office. Règles strictes selon les rôles. Validation MDP avec confirmation en temps réel (JS).</span></div></div>
+    </div>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 10. IMPORTANCE & VALEUR AJOUTÉE ==================== -->
+  <div class="chapter" id="s10">
+    <div class="chapter-header">
+      <div class="chapter-num">10</div>
+      <h2>Importance &amp; valeur ajoutée pour l'ENERCA</h2>
+    </div>
+
+    <h3>10.1 Présence numérique officielle</h3>
+    <p>L'ENERCA, en tant qu'entreprise nationale de service public, est attendue sur le web par ses abonnés, ses partenaires et les citoyens. ENERCA 2.0 offre une <strong>plateforme officielle, crédible et à jour</strong>, seule source d'information vérifiable sur les activités, projets et actualités de l'entreprise. En l'absence d'un tel site, l'ENERCA restait invisible sur internet, laissant le champ libre aux informations non vérifiées.</p>
+
+    <h3>10.2 Levier pour les partenariats internationaux</h3>
+    <p>La page Partenaires et la présentation des projets (Sakaï 2 — 60 MW, Danzi — 25 MWc + stockage, Banque mondiale PURACEL/PARSE) constituent une <strong>vitrine professionnelle indispensable</strong> pour les négociations avec les bailleurs de fonds internationaux (BM, BAD, AFD, Fonds saoudien, Émirats). Un site moderne et documenté renforce la crédibilité institutionnelle lors des demandes de financement.</p>
+
+    <h3>10.3 Autonomie et maîtrise du contenu</h3>
+    <p>Grâce au back-office intégré, les équipes ENERCA peuvent <strong>publier actualités, documents, photos et vidéos sans dépendance à un prestataire technique</strong>. Le système de rôles (super admin / admin / rédacteur) garantit la sécurité tout en permettant la délégation éditoriale. Les textes de toutes les pages institutionnelles sont éditables via l'interface d'administration.</p>
+
+    <h3>10.4 Communication en temps réel</h3>
+    <p>Le tableau de bord énergétique, une fois alimenté avec des données réelles, permettra aux décideurs, journalistes et partenaires de suivre <strong>l'évolution de la production d'électricité par filière</strong>. Le formulaire de contact catégorisé centralise les demandes clients (pannes, branchements, facturation, réclamations) directement dans la base de données.</p>
+
+    <h3>10.5 Infrastructure technique solide et évolutive</h3>
+    <p>L'architecture — PHP 8 PDO, design token CSS, Vanilla JS sans dépendances, base de données normalisée avec 30+ tables, système de migrations SQL — est <strong>conçue pour durer et évoluer</strong> sans réécriture majeure. L'ajout de nouvelles fonctionnalités se fait par migration SQL et nouveau fichier PHP, sans toucher au reste.</p>
+
+    <h3>10.6 Sécurité de niveau professionnel</h3>
+    <p>La mise en œuvre de CSRF, rate-limiting, bcrypt, headers HTTP, sessions sécurisées et validation d'upload est <strong>au niveau des standards professionnels</strong> pour un hébergement mutualisé. Elle protège à la fois l'ENERCA (image) et ses usagers (données personnelles des abonnés, messages de contact).</p>
+
+    <h3>10.7 Accessibilité et inclusivité</h3>
+    <p>Le site est construit avec des attributs ARIA, une navigation clavier complète, un skip link, des balises sémantiques HTML5, des images avec attributs <code>alt</code>, une prise en compte de <code>prefers-reduced-motion</code> — rendant le site <strong>utilisable par tous, y compris les personnes en situation de handicap</strong>.</p>
+
+    <h3>10.8 Référencement naturel (SEO)</h3>
+    <ul class="feat">
+      <li>Balises <code>&lt;title&gt;</code> et <code>&lt;meta description&gt;</code> uniques par page.</li>
+      <li>Balises Open Graph pour le partage sur réseaux sociaux.</li>
+      <li>Balises <code>canonical</code> pour éviter le contenu dupliqué.</li>
+      <li>Slugs lisibles pour les actualités (<code>/pages/actualites.php?article=mise-en-service-sakai-2-abc123</code>).</li>
+      <li>Sitemap XML inclus.</li>
+      <li>Robots.txt configuré (admin/ et config/ exclus de l'indexation).</li>
+    </ul>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 11. CONTRAINTES & BONNES PRATIQUES ==================== -->
+  <div class="chapter" id="s11">
+    <div class="chapter-header">
+      <div class="chapter-num">11</div>
+      <h2>Contraintes &amp; bonnes pratiques</h2>
+    </div>
+
+    <h3>11.1 Contraintes techniques</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Contrainte</th><th>Valeur / Description</th></tr></thead>
+        <tbody>
+          <tr><td>Hébergement mutualisé</td><td>InfinityFree — pas de SSH, pas de cron, PHP via FTP ou File Manager</td></tr>
+          <tr><td>PHP minimum</td><td>PHP 8.0+ (utilisation de match, str_starts_with, nullsafe operator)</td></tr>
+          <tr><td>MySQL</td><td>MySQL 5.7+ ou MariaDB 10.3+ (InnoDB)</td></tr>
+          <tr><td>Taille upload image</td><td>5 Mo max par image (contact, actualités), 10 Mo pour les infrastructures</td></tr>
+          <tr><td>Formats image acceptés</td><td>JPEG, PNG, GIF, WebP uniquement</td></tr>
+          <tr><td>Encodage</td><td>UTF-8 / utf8mb4 strict — requis pour les caractères accentués français</td></tr>
+          <tr><td>Pas de framework JS</td><td>Vanilla JS ES6+ — pas de React, Vue, Angular, jQuery</td></tr>
+          <tr><td>Pas de build tool</td><td>Pas de Webpack/Vite — CSS et JS servis tels quels</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>11.2 Bonnes pratiques implémentées</h3>
+    <ul class="feat">
+      <li><strong>Séparation des responsabilités</strong> : config (credentials), includes (gabarits), pages (logique), assets (statique), admin (back-office) dans des dossiers distincts.</li>
+      <li><strong>DRY</strong> : header.php et footer.php partagés entre toutes les pages publiques. Fonctions centralisées dans securite.php.</li>
+      <li><strong>Fallback gracieux</strong> : toutes les pages fonctionnent (avec contenu statique de référence) même si la base de données est vide ou non initialisée.</li>
+      <li><strong>Données à confirmer</strong> : les informations non vérifiées sont marquées <code>a_confirmer = 1</code> et affichées avec un badge "À confirmer" pour la transparence.</li>
+      <li><strong>Lazy loading</strong> : attribut <code>loading="lazy"</code> sur toutes les images hors-écran. Graphiques Chart.js rendus uniquement à l'entrée dans le viewport.</li>
+      <li><strong>Performance</strong> : polices en <code>display=swap</code>, scripts en <code>defer</code>, CSS critiques inlinés dans le header.</li>
+      <li><strong>Journalisation complète</strong> : toutes les actions admin significatives (CRUD, connexions, suppression) sont enregistrées dans <code>historique_actions</code>.</li>
+    </ul>
+
+    <h3>11.3 Ce qui doit être complété avant mise en ligne officielle</h3>
+    <div class="info-box red">
+      <strong>⚠️ Points à valider par l'ENERCA :</strong>
+      <ul style="margin: 8px 0 0; padding-left: 20px;">
+        <li>Vérification et validation des puissances des centrales Boali I, II, II Bis (marquées "à confirmer")</li>
+        <li>Coordonnées officielles de la direction (téléphone, e-mail contact@enerca.cf)</li>
+        <li>Composition et photos de la gouvernance (dirigeants actuels)</li>
+        <li>Compléter les mentions légales et la politique de confidentialité</li>
+        <li>Supprimer <code>debug_infra.php</code> et <code>setup_admin.php</code> du serveur</li>
+        <li>Alimenter la table <code>donnees_production</code> avec de vraies mesures (<code>est_donnee_demo = 0</code>)</li>
+        <li>Configurer les réseaux sociaux (X, LinkedIn, YouTube)</li>
+        <li>Valider les données historiques (dates, puissances, financement des centrales)</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="page-break">
+
+  <!-- ==================== 12. ÉVOLUTIONS RECOMMANDÉES ==================== -->
+  <div class="chapter" id="s12">
+    <div class="chapter-header">
+      <div class="chapter-num">12</div>
+      <h2>Évolutions recommandées</h2>
+    </div>
+
+    <h3>12.1 Court terme (< 3 mois)</h3>
+    <ul class="feat">
+      <li><strong>Espace client</strong> : la structure BD est déjà en place (<code>clients</code>, <code>factures</code>, <code>paiements</code>, <code>consommations</code>). Créer les pages de connexion, tableau de bord client, consultation factures et historique de consommation.</li>
+      <li><strong>Formulaire de signalement de panne public</strong> : permettre aux citoyens de soumettre un ticket directement depuis le site (table <code>tickets_panne</code> déjà créée).</li>
+      <li><strong>Notifications admin</strong> : alerte e-mail à chaque nouveau message de contact ou nouveau signalement.</li>
+      <li><strong>HTTPS obligatoire</strong> : activer la redirection HTTPS dans le <code>.htaccess</code> dès que le certificat SSL est actif.</li>
+    </ul>
+
+    <h3>12.2 Moyen terme (3–12 mois)</h3>
+    <ul class="feat">
+      <li><strong>Alimentation automatique de <code>donnees_production</code></strong> : interface SCADA → API → base de données pour un tableau de bord temps réel officiel.</li>
+      <li><strong>Paiement mobile money</strong> : intégration Orange Money / Airtel Money pour le paiement de factures (table <code>paiements</code> déjà structurée pour cette évolution).</li>
+      <li><strong>Version multilingue</strong> : français + sango (langue nationale de RCA) + anglais pour l'audience internationale.</li>
+      <li><strong>API REST publique</strong> : endpoints JSON pour les données de production, les actualités, les infrastructures — permettant l'intégration par des applications mobiles ou tierces.</li>
+      <li><strong>Optimisation SEO avancée</strong> : schema.org Organization, BreadcrumbList, Article pour les actualités.</li>
+    </ul>
+
+    <h3>12.3 Long terme (> 12 mois)</h3>
+    <ul class="feat">
+      <li><strong>Application mobile</strong> : application Android/iOS (React Native ou Flutter) consommant l'API pour les abonnés.</li>
+      <li><strong>Dashboard SCADA web</strong> : interface de supervision réseau en temps réel accessible aux techniciens depuis un navigateur.</li>
+      <li><strong>Portail des appels d'offres</strong> : publication et gestion des dossiers d'appels d'offres directement depuis le site.</li>
+      <li><strong>Compteurs prépayés connectés</strong> : remontée des données de consommation en temps réel.</li>
+    </ul>
+
+    <div class="info-box green">
+      <strong>✅ Conclusion :</strong> ENERCA 2.0 est une base technique solide, sécurisée, moderne et entièrement documentée. Elle est prête à être déployée en production dès validation des données institutionnelles par l'ENERCA. Toutes les extensions futures (espace client, API, mobile) peuvent être greffées sur cette architecture sans refonte majeure.
+    </div>
+  </div>
+
+</div><!-- /doc -->
+
+<!-- ============================================================
+     PIED DE PAGE
+     ============================================================ -->
+<footer>
+  <p>
+    <strong>ENERCA 2.0 — Cahier des Charges</strong> &nbsp;·&nbsp;
+    Rédigé par <strong>MONY-BEYA Ben Mobebi Junior</strong>, Ingénieur Génie Logiciel &nbsp;·&nbsp;
+    Septembre 2026 &nbsp;·&nbsp;
+    Document confidentiel — usage interne ENERCA
+  </p>
+  <p style="margin-top:6px; font-size:.75rem; color:#4a6378;">
+    Énergie Centrafricaine (ENERCA) — Avenue de l'Indépendance, Bangui, République Centrafricaine
+  </p>
+</footer>
+
+</body>
+</html>

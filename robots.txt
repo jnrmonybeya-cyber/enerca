@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Dossiers sensibles — jamais indexés
+Disallow: /admin/
+Disallow: /client/
+Disallow: /config/
+Disallow: /database/
+Disallow: /includes/
+Disallow: /assets/uploads/
+
+# Sitemap — URL absolue obligatoire (requis par Google / Bing)
+Sitemap: https://enerca.rf.gd/sitemap.xml

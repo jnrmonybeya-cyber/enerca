@@ -1,0 +1,46 @@
+# ================================================================
+# ENERCA — .gitignore
+# ================================================================
+
+# Fichier de configuration locale (credentials DB — NE PAS VERSIONNER)
+config_local.php
+
+# Fichiers uploadés (trop lourds pour git, gérés côté serveur)
+assets/uploads/medias/*
+assets/uploads/partenaires/*
+assets/uploads/infrastructures/*
+assets/uploads/documents/*
+assets/uploads/pannes/*
+assets/uploads/actualites/*
+assets/uploads/gouvernance/*
+assets/uploads/contact/*
+assets/uploads/projets/*
+
+# Garder les dossiers vides (présence du dossier sans son contenu)
+!assets/uploads/medias/.gitkeep
+!assets/uploads/partenaires/.gitkeep
+!assets/uploads/infrastructures/.gitkeep
+!assets/uploads/documents/.gitkeep
+!assets/uploads/pannes/.gitkeep
+!assets/uploads/actualites/.gitkeep
+!assets/uploads/gouvernance/.gitkeep
+!assets/uploads/contact/.gitkeep
+!assets/uploads/projets/.gitkeep
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+*.log
+
+# Fichiers d'environnement
+.env
+.env.local
+.env.production
+
+# Scripts d'installation sensibles (à supprimer du serveur après usage)
+setup_admin.php
+database/installer_admin.php
+
+# Fichiers temporaires / screenshots à la racine
+images*.png
+"DO NOT UPLOAD FILES HERE"

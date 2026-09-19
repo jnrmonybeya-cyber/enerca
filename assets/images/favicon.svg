@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Fond bleu marine -->
+  <rect width="32" height="32" rx="6" fill="#003087"/>
+  <!-- Éclair haut jaune-orange -->
+  <polygon points="20,3 10,18 16,18 12,29 26,14 18,14" fill="#F5A623"/>
+  <!-- Pointe basse rouge -->
+  <polygon points="16,18 12,29 19,22 26,14" fill="#E8001C"/>
+</svg>

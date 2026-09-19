@@ -1,0 +1,295 @@
+/* ==============================================================
+   ENERCA — RESPONSIVE
+   Approche mobile-first, tout en unités fluides (%, vw, clamp).
+   Aucune valeur fixe en px pour les largeurs de colonnes.
+   Testé : 320px (iPhone SE) / 390px (iPhone 14) / 412px (Android)
+           768px (iPad) / 1024px (iPad Pro) / 1440px+ (desktop)
+   ============================================================== */
+
+/* ================================================================
+   BASE MOBILE — s'applique à TOUS les écrans (mobile-first)
+   ================================================================ */
+
+/* Conteneur toujours fluide */
+.container {
+    width: min(100%, var(--container));
+    padding: 0 clamp(16px, 4vw, 32px);
+}
+
+/* Grilles : 1 colonne par défaut sur mobile */
+.grid-2,
+.grid-3,
+.grid-4 {
+    grid-template-columns: 1fr;
+}
+
+/* Header */
+.main-nav           { display: none; }
+.menu-toggle        { display: flex; }
+.header-inner       { padding: clamp(10px, 2vw, 14px) clamp(14px, 4vw, 24px); gap: 12px; }
+.brand-logo         { height: clamp(32px, 6vw, 44px); width: auto; }
+
+/* Menu mobile ouvert */
+.site-header.menu-open .main-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    background: var(--blue-900);
+    padding: clamp(10px, 3vw, 16px) clamp(14px, 4vw, 20px) clamp(16px, 4vw, 24px);
+    gap: 2px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    z-index: 400;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.site-header.menu-open .main-nav a {
+    padding: clamp(10px, 2.5vw, 12px) clamp(10px, 3vw, 14px);
+    font-size: clamp(0.9rem, 3vw, 1rem);
+}
+
+/* Dropdowns en mobile : liste déroulante sous le lien parent */
+.site-header.menu-open .dropdown-menu {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    box-shadow: none;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    border-radius: 0;
+    border-left: 3px solid var(--gold-500);
+    padding: 4px 0 4px 12px;
+    margin: 2px 0 4px;
+    display: none;
+}
+.site-header.menu-open .has-dropdown.open .dropdown-menu {
+    display: block;
+}
+.site-header.menu-open .dropdown-menu li a {
+    color: #c4d8ee;
+    font-size: clamp(0.82rem, 2.8vw, 0.9rem);
+    padding: 8px 12px;
+    white-space: normal;
+}
+.site-header.menu-open .dropdown-menu li a:hover {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+}
+
+/* Hero */
+.hero {
+    padding-top: clamp(72px, 14vw, 140px);
+    padding-bottom: clamp(40px, 8vw, 96px);
+}
+.hero-inner {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 5vw, 48px);
+    padding: 0 clamp(16px, 4vw, 32px);
+}
+.hero h1        { font-size: clamp(1.8rem, 7vw, 4rem); }
+.hero-lead      { font-size: clamp(0.92rem, 3vw, 1.05rem); }
+.hero-actions   { flex-direction: column; align-items: stretch; }
+.hero-actions .btn { width: 100%; justify-content: center; }
+.hero-visual    { order: -1; max-width: min(90%, 420px); margin: 0 auto; }
+.hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 4vw, 24px);
+    margin-top: clamp(32px, 6vw, 56px);
+    padding-top: clamp(20px, 4vw, 32px);
+}
+.hero-stat .value { font-size: clamp(1.4rem, 5vw, 2.4rem); }
+
+/* Sections */
+.section { padding: clamp(36px, 7vw, 96px) 0; }
+
+/* Footer */
+.footer-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 5vw, 32px);
+}
+.footer-brand { grid-column: auto; }
+.site-footer  { padding: clamp(40px, 7vw, 64px) 0 clamp(20px, 4vw, 28px); }
+
+/* Formulaires */
+.form-row { grid-template-columns: 1fr; }
+
+/* Tableaux */
+.dashboard-grid { grid-template-columns: 1fr; }
+.modal-facts    { grid-template-columns: 1fr; }
+
+/* Timeline */
+.timeline-track { margin-left: clamp(40px, 8vw, 90px); padding-left: clamp(20px, 5vw, 40px); }
+.timeline-year  { position: static; margin-bottom: 6px; text-align: left; width: auto; left: auto; }
+.timeline-dot   { left: clamp(-28px, -5vw, -37px); }
+
+/* Carte infra */
+.map-layout     { grid-template-columns: 1fr; }
+.map-filters    { position: static; }
+
+/* Statut steps */
+.status-steps        { flex-wrap: wrap; row-gap: clamp(14px, 3vw, 20px); }
+.status-steps::before { display: none; }
+
+/* Admin */
+.stat-row       { grid-template-columns: repeat(2, 1fr); }
+
+/* Boutons pleine largeur sur mobile */
+.btn-sm { font-size: clamp(0.78rem, 2.5vw, 0.875rem); padding: clamp(7px,2vw,9px) clamp(12px,3vw,18px); }
+
+
+/* ================================================================
+   PETITE TABLETTE — ≥ 540px
+   ================================================================ */
+@media (min-width: 540px) {
+    .grid-2  { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-brand { grid-column: 1 / -1; }
+}
+
+
+/* ================================================================
+   TABLETTE — ≥ 768px
+   ================================================================ */
+@media (min-width: 768px) {
+    /* Header */
+    .main-nav   { display: flex; }
+    .menu-toggle { display: none; }
+    .header-inner { padding: clamp(12px, 1.5vw, 14px) clamp(18px, 2.5vw, 24px); }
+
+    /* Dropdowns desktop : positionnés */
+    .site-header.menu-open .dropdown-menu { display: none; /* géré par CSS hover */ }
+    .dropdown-menu {
+        position: absolute;
+        display: block; /* visibilité gérée par opacity/pointer-events */
+    }
+
+    /* Grilles */
+    .grid-3  { grid-template-columns: repeat(2, 1fr); }
+    .grid-4  { grid-template-columns: repeat(2, 1fr); }
+
+    /* Hero */
+    .hero-stats  { grid-template-columns: repeat(3, 1fr); }
+    .hero-actions { flex-direction: row; align-items: center; }
+    .hero-actions .btn { width: auto; }
+
+    /* Formulaires */
+    .form-row { grid-template-columns: repeat(2, 1fr); }
+
+    /* Tableau de bord */
+    .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* Timeline */
+    .timeline-year { position: absolute; left: clamp(-100px, -13vw, -80px); top: 0; text-align: right; }
+
+    /* Footer */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(20px, 3vw, 32px);
+    }
+    .footer-brand { grid-column: 1 / -1; }
+
+    /* Admin */
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+
+/* ================================================================
+   DESKTOP — ≥ 1024px
+   ================================================================ */
+@media (min-width: 1024px) {
+    /* Grilles */
+    .grid-2  { grid-template-columns: repeat(2, 1fr); }
+    .grid-3  { grid-template-columns: repeat(3, 1fr); }
+    .grid-4  { grid-template-columns: repeat(4, 1fr); }
+
+    /* Hero */
+    .hero-inner  { grid-template-columns: 1.1fr 0.9fr; }
+    .hero-visual { order: 0; max-width: 100%; }
+    .hero-stats  { grid-template-columns: repeat(5, 1fr); }
+
+    /* Footer */
+    .footer-grid { grid-template-columns: 1.4fr repeat(3, 1fr); }
+    .footer-brand { grid-column: auto; }
+
+    /* Tableau de bord */
+    .dashboard-grid { grid-template-columns: repeat(3, 1fr); }
+
+    /* Admin sidebar */
+    .admin-shell { grid-template-columns: clamp(200px, 22%, 280px) 1fr; }
+    .admin-sidebar { position: sticky; top: 0; height: 100vh; }
+    .stat-row { grid-template-columns: repeat(4, 1fr); }
+
+    /* Carte infra */
+    .map-layout { grid-template-columns: clamp(260px, 27%, 340px) 1fr; }
+    .map-filters { position: sticky; top: 90px; }
+
+    /* Timeline */
+    .timeline-track { margin-left: clamp(60px, 8vw, 90px); }
+}
+
+
+/* ================================================================
+   GRAND ÉCRAN — ≥ 1440px
+   ================================================================ */
+@media (min-width: 1440px) {
+    :root { --container: 1320px; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .hero-stats { grid-template-columns: repeat(5, 1fr); }
+}
+
+
+/* ================================================================
+   RÈGLES TRANSVERSALES (indépendantes de la largeur)
+   ================================================================ */
+
+/* Images toujours fluides */
+img, video, iframe, svg { max-width: 100%; }
+
+/* Textes lisibles sur petits écrans */
+h1 { font-size: clamp(1.8rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.4rem, 4vw, 2.9rem); }
+h3 { font-size: clamp(1.15rem, 3vw, 2.1rem); }
+h4 { font-size: clamp(1rem, 2.5vw, 1.5rem); }
+
+/* Cards : padding fluide */
+.card { padding: clamp(18px, 3.5vw, 28px); }
+
+/* Tableaux data : scroll horizontal sur mobile */
+.data-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.data-table { min-width: 520px; }
+
+/* Modal infra : plein écran sur mobile */
+@media (max-width: 600px) {
+    .infra-modal-box {
+        max-height: 96vh;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        margin-top: auto;
+    }
+    .infra-modal-overlay { align-items: flex-end; padding: 0; }
+    .infra-modal-meta { grid-template-columns: 1fr; }
+    .infra-modal-content { padding: clamp(14px, 4vw, 20px) clamp(16px, 5vw, 28px) clamp(24px, 6vw, 32px); }
+}
+
+/* Media tabs : scroll horizontal sur mobile */
+.media-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.media-tabs::-webkit-scrollbar { display: none; }
+.media-tab { white-space: nowrap; flex-shrink: 0; }
+
+/* Album tabs */
+.album-tabs { gap: clamp(6px, 1.5vw, 8px); }
+
+/* Admin main : padding fluide */
+.admin-main { padding: clamp(16px, 3vw, 32px) clamp(16px, 3.5vw, 40px) clamp(40px, 8vw, 60px); }
+
+/* Admin sidebar mobile */
+@media (max-width: 1023px) {
+    .admin-shell { grid-template-columns: 1fr; }
+    .admin-sidebar { position: static; height: auto; overflow-y: visible; }
+}
